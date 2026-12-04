@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -22,7 +23,7 @@ body {
   padding: 10px 15px;
   border-radius: 8px;
   cursor: pointer;
-  display:none
+  display:none;
 }
 
 /* CONTAINER */
@@ -36,14 +37,12 @@ body {
 h1 {
   text-align: center;
   color: #00aaff;
-
 }
 
 .sub {
   text-align: center;
   color: #aaa;
   margin-bottom: 25px;
-
 }
 
 /* TABELA */
@@ -60,7 +59,6 @@ h1 {
   border-bottom: 1px solid #222;
   cursor: pointer;
   transition: 0.2s;
-
 }
 
 .linha:hover {
@@ -75,6 +73,7 @@ h1 {
 .preco {
   color: #00aaff;
   font-weight: bold;
+  white-space: nowrap;
 }
 
 /* MODAL FULLSCREEN */
@@ -96,9 +95,9 @@ h1 {
   font-size: 18px;
   margin-bottom: 20px;
   cursor: pointer;
-  position:fixed;
-  top:13px;
-  right:15px;
+  position: fixed;
+  top: 13px;
+  right: 15px;
 }
 
 /* CONTEÚDO */
@@ -130,8 +129,8 @@ h1 {
       <span>Preço</span>
     </div>
 
-    <div class="linha" onclick="abrir('Pigmentação capilar', `Pigmentação capilar é uma técnica usada para realçar o corte e cobrir falhas.<br><br>Cria efeito de sombra no couro cabeludo.`)">
-      <span>Pigmentação capilar</span>
+    <div class="linha" onclick="abrir('Pigmentação cabelo', `Pigmentação capilar é uma técnica usada para realçar o corte e cobrir falhas.<br><br>Cria efeito de sombra no couro cabeludo.`)">
+      <span>Pigmentação cabelo</span>
       <span class="preco">R$ 15,00</span>
     </div>
 
@@ -152,7 +151,7 @@ h1 {
 
     <div class="linha" onclick="abrir('Acabamento', `Ajustes rápidos com navalha.<br><br>Ideal para manter o corte alinhado.`)">
       <span>Acabamento</span>
-      <span class="preco">R$ 7,00</span>
+      <span class="preco">R$ 10,00</span>
     </div>
 
     <div class="linha" onclick="abrir('Sobrancelha', `Limpeza e alinhamento da sobrancelha.<br><br>Aspecto natural.`)">
@@ -170,29 +169,29 @@ h1 {
       <span class="preco">R$ 25,00</span>
     </div>
 
-    <div class="linha" onclick="abrir('Corte máq1', `Corte simples com máquina.<br><br>Rápido e prático.`)">
-      <span>Corte máq1</span>
+    <div class="linha" onclick="abrir('Corte maq 1', `Corte simples com máquina.<br><br>Rápido e prático.`)">
+      <span>Corte maq 1</span>
       <span class="preco">R$ 15,00</span>
     </div>
 
     <div class="linha" onclick="abrir('Corte', `Corte completo com técnica profissional.<br><br>Degradê e acabamento.`)">
       <span>Corte</span>
-      <span class="preco">R$ 25,00</span>
+      <span class="preco">R$ 30,00</span>
     </div>
 
     <div class="linha" onclick="abrir('Corte Infantil', `Corte adaptado para crianças.`)">
       <span>Corte Infantil</span>
-      <span class="preco">R$ 25,00</span>
+      <span class="preco">R$ 35,00</span>
     </div>
 
-    <div class="linha" onclick="abrir('Luzes', `Clareamento de mechas.<br><br>Estilo moderno.`)">
+    <div class="linha" onclick="abrir('Luzes', `Clareamento de mechas.<br><br>Valor a partir de R$ 50,00, conforme o procedimento.`)">
       <span>Luzes</span>
-      <span class="preco">R$ 45,00</span>
+      <span class="preco">A partir de R$ 50,00</span>
     </div>
 
     <div class="linha" onclick="abrir('Limpeza Facial', `Higienização da pele.<br><br>Remove impurezas.`)">
       <span>Limpeza Facial</span>
-      <span class="preco">Consultar</span>
+      <span class="preco">R$ 25,00</span>
     </div>
 
   </div>
