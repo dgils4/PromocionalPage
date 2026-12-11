@@ -5740,6 +5740,7 @@ const YOUTUBE_API_KEY = "AIzaSyCPxUdGtcFYtXMha7K5E9JaS2khDJXX8LU";
 let player;
 let playlist = [];
 let indiceAtual = 0;
+let indiceAnuncio = 0;
 
 // =========================
 // PLAYER YOUTUBE
@@ -5816,17 +5817,34 @@ if(reproduzindoTemporario){
 
 async function obterAnuncio(){
 
-  const { data } =
+  const { data, error } =
   await db
   .from("anuncios")
   .select("*")
   .eq("empresa_id", empresaId)
   .eq("ativo", true)
-  .limit(1);
+  .order("id", { ascending: true });
 
-  return data?.[0];
+  if(error || !data || data.length === 0){
+    return null;
+  }
+
+  // Seleciona o anúncio atual
+  const anuncio = data[indiceAnuncio];
+
+  // Avança para o próximo anúncio
+  indiceAnuncio++;
+
+  // Reinicia quando chegar ao final
+  if(indiceAnuncio >= data.length){
+    indiceAnuncio = 0;
+  }
+
+  return anuncio;
 
 }
+
+
 // =========================
 // BUSCA YOUTUBE
 // =========================
