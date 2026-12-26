@@ -746,7 +746,292 @@ border: 2px solid #00aaff;
   max-width: 800px;
   margin: auto;
 }
-    </style>
+    
+
+/* ===== Visual exclusivo da tela Equipe ===== */
+#profissionais {
+    background:
+      radial-gradient(circle at 50% 0%, rgba(0, 153, 220, .22), transparent 38%),
+      linear-gradient(145deg, #071b2b 0%, #05090e 100%);
+    overflow-x: hidden;
+}
+
+#profissionais .titulotela {
+    position: relative;
+    padding: 28px 16px 24px;
+    margin: 0 auto;
+    background: transparent;
+    color: #fff;
+    font-size: clamp(25px, 5vw, 34px);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+#profissionais .titulotela::after {
+    content: "";
+    display: block;
+    width: 54px;
+    height: 3px;
+    margin: 12px auto 0;
+    border-radius: 5px;
+    background: #08a9ed;
+}
+
+#profissionais .voltar-btn {
+    position: absolute;
+    top: 16px;
+    left: 14px;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 9px 15px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 30px;
+    background: rgba(0,0,0,.48);
+    color: #fff;
+    font-size: 14px;
+    z-index: 5;
+    backdrop-filter: blur(8px);
+}
+
+#profissionais .profissionais#listaProfissionais {
+    width: min(100% - 32px, 1050px);
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 24px 0 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    align-items: stretch;
+    justify-items: center;
+    gap: 22px;
+}
+
+#profissionais #listaProfissionais > div {
+    width: 100%;
+    max-width: 265px;
+    min-width: 0;
+    margin: 0;
+    padding: 12px 12px 17px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 20px;
+    background: linear-gradient(155deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+    box-shadow: 0 12px 30px rgba(0,0,0,.28);
+    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+#profissionais #listaProfissionais > div:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0,170,255,.7);
+    box-shadow: 0 16px 34px rgba(0,0,0,.38);
+}
+
+#profissionais #listaProfissionais .profissional {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 4.6;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 14px;
+    background: #101820;
+    box-shadow: none;
+}
+
+#profissionais #listaProfissionais .profissional img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: center;
+}
+
+#profissionais #listaProfissionais > div > p {
+    width: 100%;
+    margin: 13px 0 0;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+#profissionais #listaProfissionais > p {
+    grid-column: 1 / -1;
+    margin: 0 auto;
+    padding: 28px 18px;
+    color: rgba(255,255,255,.85);
+    font-size: 16px;
+    text-align: center;
+}
+
+@media (max-width: 560px) {
+    #profissionais .titulotela {
+        padding: 68px 12px 18px;
+        font-size: 25px;
+    }
+
+    #profissionais .voltar-btn {
+        top: 12px;
+        left: 12px;
+    }
+
+    #profissionais .profissionais#listaProfissionais {
+        width: calc(100% - 24px);
+        padding: 18px 0 34px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    #profissionais #listaProfissionais > div {
+        padding: 8px 8px 12px;
+        border-radius: 15px;
+    }
+
+    #profissionais #listaProfissionais .profissional,
+    #profissionais #listaProfissionais .profissional img {
+        border-radius: 10px;
+    }
+
+    #profissionais #listaProfissionais > div > p {
+        margin-top: 10px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 350px) {
+    #profissionais .profissionais#listaProfissionais {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* ===== Tela de preços dinâmica: visual em tabela ===== */
+#precos {
+  background: linear-gradient(145deg, #073b5a 0%, #07131d 78%);
+  padding-bottom: 40px;
+}
+#precos .titulotela {
+  padding: 22px 16px;
+  background: linear-gradient(90deg, #087db8, #07527d);
+  border-bottom: 1px solid rgba(255,255,255,.15);
+}
+#precos .precos-intro {
+  width: min(100% - 32px, 760px);
+  margin: 25px auto 18px;
+  color: rgba(255,255,255,.85);
+  text-align: center;
+  font-size: 15px;
+}
+#precos .lista-precos {
+  width: min(100% - 28px, 760px);
+  margin: 0 auto;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(117,213,255,.45);
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.28);
+}
+#precos .tabela-precos {
+  width: 100%;
+  border-collapse: collapse;
+  color: #172b38;
+  table-layout: fixed;
+}
+#precos .tabela-precos thead {
+  background: linear-gradient(90deg, #087db8, #07527d);
+  color: #fff;
+}
+#precos .tabela-precos th {
+  padding: 16px 18px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  text-align: left;
+}
+#precos .tabela-precos th:last-child,
+#precos .tabela-precos td:last-child {
+  width: 34%;
+  text-align: right;
+}
+#precos .tabela-precos td {
+  padding: 16px 18px;
+  border-bottom: 1px solid #e5edf2;
+  font-size: 15px;
+}
+#precos .tabela-precos tbody tr:nth-child(even) { background: #f2f7fa; }
+#precos .tabela-precos tbody tr:last-child td { border-bottom: 0; }
+#precos .tabela-precos td:first-child {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+#precos .tabela-precos td:last-child {
+  color: #0875a8;
+  font-size: 17px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+#precos .precos-status {
+  margin: 0;
+  padding: 26px 16px;
+  color: #263b48;
+  text-align: center;
+  background: #fff;
+  font-size: 14px;
+}
+@media (max-width: 420px) {
+  #precos .tabela-precos th { padding: 14px 12px; font-size: 12px; }
+  #precos .tabela-precos td { padding: 14px 12px; font-size: 14px; }
+  #precos .tabela-precos td:last-child { font-size: 16px; }
+  #precos .tabela-precos th:last-child,
+  #precos .tabela-precos td:last-child { width: 38%; }
+}
+
+
+
+    /* Botão de rota da tela de localização */
+    #localizacao .btn-como-chegar{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      width:calc(100% - 32px);
+      max-width:800px;
+      min-height:52px;
+      margin:18px auto 28px;
+      padding:12px 20px;
+      box-sizing:border-box;
+      border:0;
+      border-radius:12px;
+      background:linear-gradient(135deg,#1688d4,#075a9e);
+      color:#fff;
+      font-size:16px;
+      font-weight:700;
+      text-decoration:none;
+      box-shadow:0 5px 16px rgba(0,0,0,.22);
+      transition:transform .2s, filter .2s;
+    }
+    #localizacao .btn-como-chegar:active{
+      transform:scale(.98);
+      filter:brightness(.94);
+    }
+    #localizacao .texto-localizacao{
+      margin:12px 16px 0;
+      color:#fff;
+      text-align:center;
+      font-size:14px;
+      opacity:.9;
+    }
+
+</style>
 
  
 
@@ -883,13 +1168,14 @@ border: 2px solid #00aaff;
   </div>
 </div>
 
-<!-- PREÇOS (iframe do seu index.html) -->
+<!-- PREÇOS: serviços carregados diretamente do Supabase -->
 <div id="precos" class="tela">
-  
   <div class="voltar-btn" onclick="fecharTela()">← Voltar</div>
-
-  
-  <iframe id="frame3" src="index1.html" width="100%"></iframe>
+  <div class="titulotela">- Tabela de Preços -</div>
+  <p class="precos-intro">Confira nossos serviços e valores.</p>
+  <div id="listaPrecos" class="lista-precos">
+    <p class="precos-status">Carregando serviços...</p>
+  </div>
 </div>
 
 <!-- PROFISSIONAIS -->
@@ -897,21 +1183,8 @@ border: 2px solid #00aaff;
 <div class="voltar-btn" onclick="fecharTela()">← Voltar</div>
 
   <div class="titulotela">- Equipe -</div>
-  <div class="profissionais">
-    
-    <div class="profissional">
-      <img src="img/prof01.jpg">
-     
-    </div>
- <p>Thiago Soares</p>
-
-    <div class="profissional">
-
-      <img src="img/prof0.jpg">
-      
-    </div>
-<p>Gilberto G.</p>
-
+  <div class="profissionais" id="listaProfissionais">
+    <p>Carregando profissionais...</p>
   </div>
 </div>
 
@@ -922,6 +1195,12 @@ border: 2px solid #00aaff;
 
   
         <iframe id="frame2" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3948.8440308078175!2d-34.93208352499034!3d-8.218435691814012!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7aae1431b46692b%3A0xd0c76c93bca0035b!2sLOS%20VISION%C3%81RIOS%20BARBEARIA!5e0!3m2!1spt-BR!2sbr!4v1760917249852!5m2!1spt-BR!2sbr" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <p class="texto-localizacao">Venha nos visitar! Toque no botão abaixo para traçar sua rota.</p>
+  <a class="btn-como-chegar"
+     href="https://www.google.com/maps/dir/?api=1&destination=-8.218435691814012%2C-34.93208352499034"
+     target="_blank" rel="noopener noreferrer">
+    <span aria-hidden="true">📍</span> COMO CHEGAR <span aria-hidden="true">↗</span>
+  </a>
   
 </div>
 
@@ -1038,6 +1317,121 @@ supabase.createClient(
 
 <script>
   
+// Carrega automaticamente os profissionais cadastrados na empresa 1.
+async function carregarProfissionais(){
+
+  const lista = document.getElementById("listaProfissionais");
+  if(!lista) return;
+
+  const { data, error } = await db
+    .from("profissionais")
+    .select("id,nome,foto")
+    .eq("empresa_id", 1)
+    .order("nome");
+
+  if(error){
+    console.error("Erro ao carregar profissionais:", error);
+    lista.textContent = "Não foi possível carregar a equipe.";
+    return;
+  }
+
+  lista.innerHTML = "";
+
+  if(!data || data.length === 0){
+    lista.textContent = "Nenhum profissional cadastrado.";
+    return;
+  }
+
+  data.forEach(profissional => {
+    const item = document.createElement("div");
+    const foto = document.createElement("div");
+    const imagem = document.createElement("img");
+    const nome = document.createElement("p");
+
+    item.style.textAlign = "center";
+    foto.className = "profissional";
+    imagem.src = profissional.foto || "img/prof0.jpg";
+    imagem.alt = profissional.nome || "Profissional";
+    imagem.onerror = () => {
+      imagem.onerror = null;
+      imagem.src = "img/prof0.jpg";
+    };
+    nome.textContent = profissional.nome || "Profissional";
+
+    foto.appendChild(imagem);
+    item.appendChild(foto);
+    item.appendChild(nome);
+    lista.appendChild(item);
+  });
+}
+
+carregarProfissionais();
+
+// Busca os serviços cadastrados no sistema administrativo da empresa 1.
+async function carregarPrecosSite(){
+  const lista = document.getElementById("listaPrecos");
+  if(!lista) return;
+
+  lista.innerHTML = '<p class="precos-status">Carregando serviços...</p>';
+
+  const { data, error } = await db
+    .from("servicos")
+    .select("nome, preco")
+    .eq("empresa_id", 1)
+    .order("nome");
+
+  if(error){
+    console.error("Erro ao carregar tabela de preços:", error);
+    lista.innerHTML = '<p class="precos-status">Não foi possível carregar os preços. Tente novamente mais tarde.</p>';
+    return;
+  }
+
+  if(!data || data.length === 0){
+    lista.innerHTML = '<p class="precos-status">Nenhum serviço cadastrado no momento.</p>';
+    return;
+  }
+
+  lista.innerHTML = "";
+
+  const tabela = document.createElement("table");
+  tabela.className = "tabela-precos";
+
+  const cabecalho = document.createElement("thead");
+  const linhaCabecalho = document.createElement("tr");
+  const colunaServico = document.createElement("th");
+  colunaServico.textContent = "SERVIÇO";
+  const colunaValor = document.createElement("th");
+  colunaValor.textContent = "VALOR";
+  linhaCabecalho.appendChild(colunaServico);
+  linhaCabecalho.appendChild(colunaValor);
+  cabecalho.appendChild(linhaCabecalho);
+
+  const corpo = document.createElement("tbody");
+
+  data.forEach(servico => {
+    const linha = document.createElement("tr");
+    const nome = document.createElement("td");
+    nome.textContent = servico.nome || "Serviço";
+
+    const valor = document.createElement("td");
+    const numero = Number(servico.preco);
+    valor.textContent = Number.isFinite(numero)
+      ? numero.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
+      : "Consulte";
+
+    linha.appendChild(nome);
+    linha.appendChild(valor);
+    corpo.appendChild(linha);
+  });
+
+  tabela.appendChild(cabecalho);
+  tabela.appendChild(corpo);
+  lista.appendChild(tabela);
+}
+
+carregarPrecosSite();
+
+
 async function carregarPlanosSite(){
 
     const { data: planos } = await db
