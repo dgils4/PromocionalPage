@@ -38,61 +38,91 @@
       width: 35px;
       height: 35px;
     }
-/* ------------popup de avisos-------------*/
-        #popupOverlay {
+/* ------------popup de avisos | visual de fim de ano-------------*/
+#popupOverlay {
     position: fixed;
     top: 0;
     left: 0;
-    bottom:0;
-    right:0;
+    bottom: 0;
+    right: 0;
     width: 100%;
-    background: rgba(0,0,0,0.6);
+    background: rgba(8, 24, 17, 0.76);
     display: none;
     justify-content: center;
     align-items: center;
     z-index: 999;
+    padding: 18px;
 }
 
 #popupBox {
-  width:90%;
-    background: #fff;
-    padding: 30px;
-    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    width: 90%;
+    background: linear-gradient(145deg, #fffdf7 0%, #f5f1e5 100%);
+    padding: 34px 30px 30px;
+    border: 1px solid #c8a75a;
+    border-top: 6px solid #17633f;
+    border-radius: 14px;
     max-width: 400px;
     text-align: center;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    box-shadow: 0 12px 38px rgba(0, 0, 0, 0.38), 0 0 0 3px rgba(200, 167, 90, 0.16);
     animation: aparecer 0.6s ease;
+}
+
+/* Pequenos detalhes decorativos: não interferem no conteúdo editável */
+#popupBox::before {
+    content: "✦  ✧  ✦";
+    display: block;
+    color: #b58a32;
+    font-size: 19px;
+    letter-spacing: 7px;
+    margin: -13px 0 17px;
+}
+
+#popupBox::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #17633f 0 34%, #b58a32 34% 67%, #a52b32 67% 100%);
 }
 
 #popupBox .h8 {
     margin-top: 0;
+    color: #174d35;
+    line-height: 1.2;
 }
-.h8{
-  font-weight: bold;
-  font-size: 30px;
+
+.h8 {
+    font-weight: bold;
+    font-size: 30px;
 }
 
 #popupBox .p1 {
-    color: #555;
+    color: #51483a;
     margin: 15px 0;
+    line-height: 1.5;
 }
 
 #fecharPopup {
-    padding: 10px 20px;
-    border: none;
-    background: #333;
-    color: white;
-    border-radius: 6px;
+    padding: 11px 24px;
+    border: 1px solid #b58a32;
+    background: linear-gradient(135deg, #17633f, #10472d);
+    color: #fffdf7;
+    font-weight: 600;
+    border-radius: 7px;
     cursor: pointer;
-    transition: 0.3s;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 3px 9px rgba(23, 99, 63, 0.22);
 }
 
 #fecharPopup:hover {
-    opacity: 0.8;
-
-    
+    background: linear-gradient(135deg, #a52b32, #812027);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgba(165, 43, 50, 0.25);
 }
-
 
 @keyframes aparecer {
     from { transform: scale(0.8); opacity: 0; }
@@ -1031,6 +1061,61 @@ border: 2px solid #00aaff;
       opacity:.9;
     }
 
+
+
+/* ===== Sobreposição natalina: preserva o layout e as cores originais ===== */
+#camadaNatal{
+  position:fixed;
+  inset:0;
+  z-index:900;
+  pointer-events:none;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(16,105,65,.10), transparent 38%),
+    radial-gradient(ellipse at 100% 0%, rgba(180,35,48,.09), transparent 40%),
+    linear-gradient(180deg, rgba(255,255,255,.025), rgba(8,40,25,.035));
+}
+/* Cordão de luzes no topo */
+#camadaNatal::before{
+  content:"";
+  position:absolute;
+  top:-13px;
+  left:-3%;
+  width:106%;
+  height:43px;
+  border-bottom:2px solid rgba(25,75,43,.65);
+  border-radius:0 0 50% 50%;
+  background:
+    radial-gradient(circle at 5% 65%, #f5d77e 0 4px, rgba(245,215,126,.25) 5px, transparent 10px),
+    radial-gradient(circle at 17% 80%, #c72e3c 0 4px, rgba(199,46,60,.25) 5px, transparent 10px),
+    radial-gradient(circle at 29% 87%, #f5d77e 0 4px, rgba(245,215,126,.25) 5px, transparent 10px),
+    radial-gradient(circle at 42% 90%, #2f9b65 0 4px, rgba(47,155,101,.25) 5px, transparent 10px),
+    radial-gradient(circle at 55% 89%, #f5d77e 0 4px, rgba(245,215,126,.25) 5px, transparent 10px),
+    radial-gradient(circle at 68% 84%, #c72e3c 0 4px, rgba(199,46,60,.25) 5px, transparent 10px),
+    radial-gradient(circle at 81% 75%, #f5d77e 0 4px, rgba(245,215,126,.25) 5px, transparent 10px),
+    radial-gradient(circle at 95% 62%, #2f9b65 0 4px, rgba(47,155,101,.25) 5px, transparent 10px);
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));
+}
+/* Pequenos flocos discretos nas laterais */
+#camadaNatal .floco{
+  position:absolute;
+  color:rgba(255,255,255,.78);
+  text-shadow:0 1px 4px rgba(20,60,35,.45);
+  font-family:Arial,sans-serif;
+  line-height:1;
+}
+#camadaNatal .floco:nth-child(1){top:14%;left:3%;font-size:19px;}
+#camadaNatal .floco:nth-child(2){top:29%;right:4%;font-size:14px;color:rgba(224,190,105,.9);}
+#camadaNatal .floco:nth-child(3){top:54%;left:2%;font-size:13px;}
+#camadaNatal .floco:nth-child(4){top:73%;right:3%;font-size:20px;color:rgba(224,190,105,.85);}
+#camadaNatal .floco:nth-child(5){top:88%;left:7%;font-size:12px;}
+#camadaNatal .floco:nth-child(6){top:43%;right:1%;font-size:11px;}
+@media(max-width:560px){
+  #camadaNatal::before{height:34px;}
+  #camadaNatal .floco:nth-child(1){left:2%;font-size:15px;}
+  #camadaNatal .floco:nth-child(4){right:2%;font-size:16px;}
+}
+
 </style>
 
  
@@ -1039,7 +1124,7 @@ border: 2px solid #00aaff;
 </head>
 <body>
 
-  <a id="btnWhatsapp" href="" target="_blank" class="whatsapp-float">
+  <a id="btnWhatsapp" href="https://wa.me/5581997072663" target="_blank" rel="noopener noreferrer" class="whatsapp-float">
     <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
   </a>
 
@@ -1111,6 +1196,16 @@ border: 2px solid #00aaff;
     </div>
     <h1 id="nomeEmpresa">Barbearia _los_visionários</h1>
 
+</div>
+
+<!-- Camada decorativa de Natal sobre a interface principal -->
+<div id="camadaNatal" aria-hidden="true">
+  <span class="floco">✧</span>
+  <span class="floco">✦</span>
+  <span class="floco">❄</span>
+  <span class="floco">✧</span>
+  <span class="floco">✦</span>
+  <span class="floco">❄</span>
 </div>
 
 <div class="menu2">
@@ -1639,7 +1734,7 @@ async function carregarConfiguracoesSite(){
   if(error || !data) return;
 
   const nome = data.nome_empresa || "";
-  const whatsapp = (data.whatsapp || "").replace(/\D/g,"");
+  const whatsapp = "5581997072663";
 
   document.getElementById("nomeEmpresa").textContent = nome;
 
