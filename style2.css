@@ -326,3 +326,26 @@ select{
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
+
+/* CORREÇÃO CENTRAL FINANCEIRA */
+#telaFinanceiros .atalhosFinanceiro button {
+    background: #ffffff !important;
+    color: #1f2937 !important;
+}
+
+#telaFinanceiros .atalhosFinanceiro button strong {
+    color: #111827 !important;
+}
+
+#telaFinanceiros .atalhosFinanceiro button small {
+    color: #4b5563 !important;
+}
+
+/* Evita que estilos globais deixem os textos brancos */
+#telaFinanceiros .atalhosFinanceiro button * {
+    color: #1f2937 !important;
+}
+
+#telaFinanceiros .atalhosFinanceiro button small {
+    color: #4b5563 !important;
+}
