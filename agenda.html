@@ -7,6 +7,58 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="style2.css" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet">
+  <style>
+    .avatar-profissional-topo{width:38px;height:38px;min-width:38px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#e5e7eb;color:#111827;border:2px solid rgba(255,255,255,.8);margin-left:auto}
+    .avatar-profissional-topo img{width:100%;height:100%;object-fit:cover;display:block}
+    .avatar-profissional-topo .material-symbols-rounded{font-size:25px}
+    .data-agenda-toolbar{padding:8px 10px;border-radius:8px;max-width:165px;min-width:125px}
+    .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+    /* PLAYER TV — estilos isolados para não afetar a agenda */
+    #telaPlayer{background:#070b12;color:#f8fafc;min-height:100vh;padding:clamp(16px,2.2vw,34px);box-sizing:border-box}
+    #telaPlayer .topTela{display:flex;align-items:center;gap:22px;margin:0 auto 22px;max-width:1800px}
+    #telaPlayer .topTela h2{font-size:clamp(25px,2.2vw,38px);margin:0;font-weight:800;letter-spacing:-.5px}
+    #telaPlayer .topTela button,#telaPlayer .tv-btn{border:1px solid #263449;background:#142033;color:#fff;border-radius:12px;padding:13px 20px;font-size:clamp(15px,1.15vw,19px);font-weight:700;cursor:pointer;min-height:50px}
+    #telaPlayer .topTela button:hover,#telaPlayer .tv-btn:hover{background:#1d3554;border-color:#38bdf8}
+    #telaPlayer .conteudoTela{max-width:1800px;margin:auto;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,.8fr);grid-template-areas:'search search' 'results results' 'player queue' 'folders queue';gap:22px;align-items:start}
+    #telaPlayer .tv-search{grid-area:search;display:flex;gap:12px;padding:16px;background:#101a2a;border:1px solid #22334b;border-radius:18px}
+    #telaPlayer #buscaYoutube{flex:1;min-width:0;background:#070e19;color:#fff;border:1px solid #34445c;border-radius:12px;padding:15px 18px;font-size:clamp(17px,1.35vw,22px);outline:none}
+    #telaPlayer #buscaYoutube:focus{border-color:#38bdf8;box-shadow:0 0 0 3px #0ea5e933}
+    #telaPlayer .tv-search button{min-width:130px;background:#0284c7;border:0;border-radius:12px;color:white;font-size:18px;font-weight:800;cursor:pointer}
+    #telaPlayer #resultadosYoutube{grid-area:results;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;max-height:320px;overflow:auto;padding:2px}
+    #telaPlayer .itemResultado{background:#101a2a;border:1px solid #22334b;border-radius:15px;padding:12px;min-width:0}
+    #telaPlayer .videoBox{display:flex;flex-direction:column;gap:12px}
+    #telaPlayer .thumbYoutube{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+    #telaPlayer .infoVideo strong{display:block;font-size:16px;line-height:1.4;max-height:3em;overflow:hidden}
+    #telaPlayer .botoesVideo{display:flex;gap:9px;margin-top:12px}
+    #telaPlayer .botoesVideo button{flex:1;border:0;border-radius:9px;padding:11px 8px;font-size:14px;font-weight:800;cursor:pointer}
+    #telaPlayer .btnPlayAgora{background:#0284c7;color:white}
+    #telaPlayer .btnAdicionar{background:#26364d;color:white}
+    #telaPlayer #loadingPlayer{grid-area:player;background:#101a2a;border-radius:16px;padding:12px;color:#93c5fd}
+    #telaPlayer #player{grid-area:player;width:100%;aspect-ratio:16/9;background:#000;border-radius:18px;overflow:hidden;min-height:260px}
+    #telaPlayer #player iframe{width:100%!important;height:100%!important;border:0;border-radius:18px}
+    #telaPlayer .tv-library{grid-area:folders;background:#101a2a;border:1px solid #22334b;border-radius:18px;padding:18px}
+    #telaPlayer .tv-library h3,#telaPlayer .tv-queue h3{font-size:20px;margin:0 0 14px}
+    #telaPlayer #listaPastas{display:flex;flex-wrap:wrap;gap:10px}
+    #telaPlayer #listaPastas .pasta,#telaPlayer #listaPastas .pastaAtiva{background:#17263b!important;color:#e2e8f0;border:1px solid #334a67;border-radius:12px;padding:7px 12px;min-width:150px;cursor:pointer;font-size:16px}
+    #telaPlayer #listaPastas .pastaAtiva{border-color:#38bdf8;background:#12304a!important;color:#fff}
+    #telaPlayer #listaPastas span{border:0!important;padding:2px!important;margin:0!important}
+    #telaPlayer #listaPastas button{background:transparent;color:#cbd5e1;border:0;cursor:pointer;font-size:17px}
+    #telaPlayer .tv-queue{grid-area:queue;background:#101a2a;border:1px solid #22334b;border-radius:18px;padding:18px;min-height:100%}
+    #telaPlayer .tv-queue-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+    #telaPlayer .tv-queue-head h3{margin:0}
+    #telaPlayer .tv-queue-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    #telaPlayer .tv-queue-actions button{padding:10px 13px;min-height:42px;font-size:15px}
+    #telaPlayer #listaPlaylist{display:flex;flex-direction:column;gap:8px;max-height:580px;overflow:auto}
+    #telaPlayer .itemPlaylist{display:flex;align-items:center;gap:10px;background:#17263b;border:1px solid transparent;border-radius:11px;padding:14px;color:#e2e8f0;font-size:16px;line-height:1.4;min-height:54px}
+    #telaPlayer .itemPlaylist span{flex:1;min-width:0}
+    #telaPlayer .itemPlaylist.musicaAtual{background:#12304a;border-color:#38bdf8;color:#fff}
+    #telaPlayer .btnRemoverPlaylist{background:#26364d;color:#fca5a5;border:0;border-radius:8px;padding:8px 11px;cursor:pointer}
+    #telaPlayer button:focus-visible,#telaPlayer .pasta:focus-visible,#telaPlayer .pastaAtiva:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}
+    #telaPlayer .modalListas{z-index:9999}
+    @media(max-width:900px){#telaPlayer .conteudoTela{grid-template-columns:1fr;grid-template-areas:'search' 'results' 'player' 'queue' 'folders'}#telaPlayer #player{min-height:220px}#telaPlayer .tv-search{flex-wrap:wrap}#telaPlayer .tv-search button{min-height:48px}}
+    @media(min-width:1500px){#telaPlayer #listaPlaylist{max-height:680px}#telaPlayer .itemPlaylist{font-size:18px;padding:17px}}
+  </style>
   <script>
   window.onload = ()=>{
 
@@ -454,8 +506,31 @@
       <button onclick="abrirConfigPopup()">Site / Avisos</button>   
       <button onclick="abrirConfigPlanos()">Site / Planos</button>   
       <button onclick="abrirConfigEmpresa()">🏢 Empresa / config</button>
+
+      <!-- Convites para novos usuários da empresa -->
+      <div style="margin:14px 0; padding:14px; border:1px solid #ddd; border-radius:12px;">
+        <h3 style="margin:0 0 8px;">👥 Convites de funcionários</h3>
+        <p style="margin:0 0 12px; color:#777; font-size:13px;">
+          A lista mostra somente profissionais ativos que ainda não possuem login nem convite válido.
+        </p>
+        <label for="profissionalConvite">Profissional</label>
+        <select id="profissionalConvite" style="width:100%; padding:12px; margin:6px 0 12px;">
+          <option value="">Carregando profissionais...</option>
+        </select>
+        <button id="btnGerarConvite" onclick="gerarConviteEmpresa()" style="width:100%; padding:12px; border:0; border-radius:10px; background:#16a34a; color:white; font-weight:700;">
+          🔑 Gerar código de convite
+        </button>
+        <div id="resultadoConvite" style="display:none; margin-top:12px; padding:12px; background:#f3f4f6; border-radius:10px;">
+          <div style="font-size:12px; color:#666;">CÓDIGO DE CONVITE</div>
+          <div id="codigoConviteGerado" style="font-size:25px; font-weight:800; letter-spacing:3px; margin:5px 0;"></div>
+          <div id="validadeConvite" style="font-size:12px; color:#666; margin-bottom:10px;"></div>
+          <button onclick="copiarCodigoConvite()" style="width:100%; padding:10px; border:0; border-radius:8px;">
+            📋 Copiar código
+          </button>
+        </div>
+      </div>
+
       <button onclick="backupCSV()">📁 Backup CSV</button>
-      <button onclick="sair()">🚪 Sair</button>
     </div>
   </div>
 
@@ -567,21 +642,33 @@
   <div id="telaPlayer" class="telaSistema">
     <div class="topTela">
       <button onclick="fecharPlayerTV()">← Voltar</button>
-      <h2>🎵 Player TV</h2>
+      <h2>🎵 Los Visionários Player</h2>
     </div>
+
     <div class="conteudoTela">
-      <input id="buscaYoutube" placeholder="Pesquisar música">
-      <button onclick="buscarYoutube()">🔍 Buscar</button>
+      <div class="tv-search">
+        <input id="buscaYoutube" placeholder="Pesquisar músicas no YouTube..." autocomplete="off">
+        <button onclick="buscarYoutube()">⌕ Buscar</button>
+      </div>
 
       <div id="resultadosYoutube"></div>
-      <div style="height:15px"></div>
 
       <div id="loadingPlayer">⏳ Carregando player...</div>
       <div id="player"></div>
-      <div style="height:15px"></div>
 
-      <button style="width:100px" onclick="alternarAleatorio()">🔀 Aleatório</button>
-      <button onclick="novaLista()">➕ Nova Lista</button>
+      <section class="tv-library">
+        <h3>📁 Suas listas</h3>
+        <div id="listaPastas"></div>
+      </section>
+
+      <aside class="tv-queue">
+        <div class="tv-queue-head"><h3>🎶 Fila de reprodução</h3></div>
+        <div class="tv-queue-actions">
+          <button class="tv-btn" onclick="alternarAleatorio()">🔀 Aleatório</button>
+          <button class="tv-btn" onclick="novaLista()">＋ Nova Lista</button>
+        </div>
+        <div id="listaPlaylist"></div>
+      </aside>
 
       <div id="modalNovaLista" class="modalListas" style="display:none">
         <div class="boxModalListas">
@@ -600,9 +687,6 @@
           <button onclick="fecharExcluirLista()">Cancelar</button>
         </div>
       </div>
-
-      <div id="listaPastas"></div>
-      <div id="listaPlaylist"></div>
     </div>
   </div>
 
@@ -707,13 +791,14 @@
     </button>
     <button onclick="abrirClientes()">👥 Clientes</button>
     <button onclick="abrirFinanceiros()">💰 Financeiro</button>
-    <button onclick="abrirProfissionais()">👤 Profissionais</button>
+    <button id="btnMenuProfissionais" onclick="abrirProfissionais()">👤 Profissionais</button>
     <button onclick="abrirServicos()">💈 Serviços</button>
     <button onclick="abrirFidelidade()">🎁 Fidelidade</button>
     <button onclick="abrirLembrete()">🔔 Lembrete</button>
     <button onclick="abrirTelaRifa()">🎟️ Rifa</button>
-    <button onclick="abrirConfig()">⚙️ Configurações</button>
+    <button id="btnMenuConfig" onclick="abrirConfig()">⚙️ Configurações</button>
     <button onclick="abrirPlayerTV()">🎵 Player TV</button>
+    <button onclick="sair()" style="margin-top:12px; background:#b91c1c; color:white;">🚪 Sair da conta</button>
   </div>
 
   <!-- ========================================== -->
@@ -727,13 +812,14 @@ menu
       <!-- OVERLAY MENU (MANTIDO NA POSIÇÃO ORIGINAL) -->
       <div id="overlayMenu" class="overlayMenu" onclick="fecharMenu()"></div>
 
-      <div class="brand">Los Visionários</div>
+      <div class="brand">
+  <img id= "logo1" src="https://cdechrtprerblmhllqav.supabase.co/storage/v1/object/public/Logos/file_000000006f50920eb4385d364d26e541.png" alt="Los Visionários" class="logoTopo">
+      </div>
       <button id="btnOlho" onclick="toggleValores()" style="background:none; border:none; color:#fff; font-size:20px; cursor:pointer;">️<span style="color:white" class="material-symbols-rounded">
 visibility
 </span></button>
-      
-      
-      <input type="date" id="data">
+
+      <div id="avatarProfissionalTopo" class="avatar-profissional-topo" title="Perfil"><span class="material-symbols-rounded">person</span></div>
     </div>
   <header>
    
@@ -791,14 +877,7 @@ visibility
 </button>
      
 
-  <button
-    type="button"
-    onclick="abrirModalDespesa()"
-    class="btnNovaDespesa">
-
-    💸 Nova Despesa
-
-  </button>
+  <input type="date" id="data" class="data-agenda-toolbar" aria-label="Selecionar data da agenda">
 
 
       
