@@ -50,10 +50,70 @@ async function protegerPagina(){
   localStorage.setItem("usuario_id", usuario.id);
   localStorage.setItem("nome_usuario", usuario.nome);
   localStorage.setItem("cargo", usuario.cargo);
+  localStorage.setItem("profissional_id", usuario.profissional_id ?? "");
+
+  // Configurações e gerenciamento de profissionais são exclusivos do administrador.
+  const ehAdministrador = usuario.cargo === "Administrador";
+
+  const botaoConfigMenu = document.getElementById("btnMenuConfig");
+  if(botaoConfigMenu){
+    botaoConfigMenu.style.display = ehAdministrador ? "" : "none";
+  }
+
+  const botaoProfissionaisMenu = document.getElementById("btnMenuProfissionais");
+  if(botaoProfissionaisMenu){
+    botaoProfissionaisMenu.style.display = ehAdministrador ? "" : "none";
+  }
+
+  await carregarAvatarProfissional(usuario.profissional_id);
 
 }
 
 protegerPagina();
+
+// Identificação do perfil autenticado.
+// O localStorage auxilia a interface; a segurança definitiva será feita pelo RLS.
+function ehBarbeiroLogado(){
+  return localStorage.getItem("cargo") === "Barbeiro";
+}
+
+function obterProfissionalIdLogado(){
+  const id = Number(localStorage.getItem("profissional_id"));
+  return Number.isInteger(id) && id > 0 ? id : null;
+}
+
+async function carregarAvatarProfissional(profissionalId){
+  const avatar = document.getElementById("avatarProfissionalTopo");
+  if(!avatar) return;
+
+  if(!profissionalId){
+    avatar.style.display = "none";
+    return;
+  }
+
+  const { data, error } = await db
+    .from("profissionais")
+    .select("nome,foto")
+    .eq("id", profissionalId)
+    .eq("empresa_id", empresaId)
+    .maybeSingle();
+
+  if(error){
+    console.error("Erro ao carregar foto do profissional:", error);
+    return;
+  }
+
+  if(data?.foto){
+    const img = document.createElement("img");
+    img.src = data.foto;
+    img.alt = `Foto de ${data.nome || "profissional"}`;
+    avatar.replaceChildren(img);
+    avatar.title = data.nome || "Perfil";
+  }else{
+    avatar.innerHTML = '<span class="material-symbols-rounded">person</span>';
+    avatar.title = data?.nome || "Perfil sem foto";
+  }
+}
 
 db.auth.onAuthStateChange((event, session) => {
 
@@ -481,7 +541,17 @@ abrirLoading();
   .eq("empresa_id", empresaId)
   .eq('data', hoje);
 
- if(prof !== "Todos"){
+ if(ehBarbeiroLogado()){
+   const profissionalId = obterProfissionalIdLogado();
+
+   if(!profissionalId){
+     mostrarToast("Este usuário não possui um profissional associado.");
+     fecharLoading();
+     return;
+   }
+
+   query = query.eq("profissional_id", profissionalId);
+ }else if(prof !== "Todos"){
    query = query.eq('barbeiro', prof);
  }
 
@@ -804,9 +874,58 @@ function pausarPlayer(){
 async function salvarAtendimento(){
  
   
-  abrirLoading("Processando...")
-  
-  
+  abrirLoading("Processando...");
+
+  // Define o profissional pelo perfil autenticado ou pela seleção do administrador.
+  let profissionalIdFinal = null;
+  let nomeProfissionalFinal = "";
+
+  if(ehBarbeiroLogado()){
+    profissionalIdFinal = obterProfissionalIdLogado();
+
+    if(!profissionalIdFinal){
+      mostrarToast("Seu usuário não possui profissional associado.");
+      fecharLoading();
+      return;
+    }
+
+    const { data: profissionalVinculado, error: erroProfissional } = await db
+      .from("profissionais")
+      .select("id,nome")
+      .eq("empresa_id", empresaId)
+      .eq("id", profissionalIdFinal)
+      .single();
+
+    if(erroProfissional || !profissionalVinculado){
+      mostrarToast("Não foi possível localizar seu profissional.");
+      fecharLoading();
+      return;
+    }
+
+    nomeProfissionalFinal = profissionalVinculado.nome;
+    barbeiro.value = nomeProfissionalFinal;
+    barbeiro.disabled = true;
+
+  }else{
+    nomeProfissionalFinal = barbeiro.value;
+
+    const { data: profissionalSelecionado, error: erroProfissional } = await db
+      .from("profissionais")
+      .select("id,nome")
+      .eq("empresa_id", empresaId)
+      .eq("nome", nomeProfissionalFinal)
+      .single();
+
+    if(erroProfissional || !profissionalSelecionado){
+      mostrarToast("Selecione um profissional válido.");
+      fecharLoading();
+      return;
+    }
+
+    profissionalIdFinal = profissionalSelecionado.id;
+    nomeProfissionalFinal = profissionalSelecionado.nome;
+  }
+
 let tipoCliente = "avulso";
 let planoDetectado = null;
 let atendimentoDoPlano = false;
@@ -1943,7 +2062,8 @@ const dados = {
   hora: hora.value,
   nome_cliente: nomeFinal,
   telefone: telefoneLimpo,
-  barbeiro: barbeiro.value,
+  barbeiro: nomeProfissionalFinal,
+  profissional_id: profissionalIdFinal,
   tipo_cliente: tipoCliente,
   tipo_plano: planoDetectado?.nome || null,
   numero_corte: numeroCorteFinal === "" ? null : Number(numeroCorteFinal),
@@ -1958,11 +2078,20 @@ const dados = {
 let atendimentoSalvoId = null;
 
 if(editandoId){
-   resposta = await db
-   .from('atendimentos')
-   .update(dados)
-    .eq("empresa_id", empresaId)
-   .eq('id', editandoId);
+   let queryAtualizar = db
+     .from('atendimentos')
+     .update(dados)
+     .eq("empresa_id", empresaId)
+     .eq('id', editandoId);
+
+   if(ehBarbeiroLogado()){
+     queryAtualizar = queryAtualizar.eq(
+       "profissional_id",
+       obterProfissionalIdLogado()
+     );
+   }
+
+   resposta = await queryAtualizar;
 
    atendimentoSalvoId = editandoId;
 
@@ -2295,12 +2424,28 @@ if(valorr.value.trim() === ""){
  // ==========================
  // BUSCA ATENDIMENTO
  // ==========================
- const { data, error } = await db
- .from('atendimentos')
- .select('*')
- .eq("empresa_id", empresaId)
- .eq('id', id)
- .single();
+ let consultaAtendimento = db
+   .from('atendimentos')
+   .select('*')
+   .eq("empresa_id", empresaId)
+   .eq('id', id);
+
+ if(ehBarbeiroLogado()){
+   const profissionalId = obterProfissionalIdLogado();
+
+   if(!profissionalId){
+     mostrarToast("Seu usuário não possui profissional associado.");
+     fecharLoading();
+     return;
+   }
+
+   consultaAtendimento = consultaAtendimento.eq(
+     "profissional_id",
+     profissionalId
+   );
+ }
+
+ const { data, error } = await consultaAtendimento.single();
 
  if(error){
    abrirConfirmacao(error.message);
@@ -2324,7 +2469,9 @@ if(valorr.value.trim() === ""){
  // ==========================
  hora.value      = data.hora || "";
  nome.value = data.nome_cliente || "";
-fone.value = data.telefone || "";
+ fone.value = data.telefone || "";
+ barbeiro.value = data.barbeiro || "";
+ barbeiro.disabled = ehBarbeiroLogado();
 
 // 🔥 ESSENCIAL
 inputNome.dataset.id = data.cliente_id || "";
@@ -2385,11 +2532,28 @@ inputNome.dataset.id = data.cliente_id || "";
 async function excluirAtendimento(id){
 pausarPlayer(); 
 abrirLoading("Excluindo...")
- const { error } = await db
- .from('atendimentos')
- .delete()
-  .eq("empresa_id", empresaId)
- .eq('id', id);
+ let consultaExcluir = db
+   .from('atendimentos')
+   .delete()
+   .eq("empresa_id", empresaId)
+   .eq('id', id);
+
+ if(ehBarbeiroLogado()){
+   const profissionalId = obterProfissionalIdLogado();
+
+   if(!profissionalId){
+     mostrarToast("Seu usuário não possui profissional associado.");
+     fecharLoading();
+     return;
+   }
+
+   consultaExcluir = consultaExcluir.eq(
+     "profissional_id",
+     profissionalId
+   );
+ }
+
+ const { error } = await consultaExcluir;
 
  if(error){
    abrirConfirmacao(error.message);
@@ -2412,6 +2576,11 @@ const filtro = document.getElementById('filtro');
 let profissionalAtual = "Todos";
 
 function filtrarProf(nome){
+  if(ehBarbeiroLogado()){
+    carregarHoje();
+    return;
+  }
+
   profissionalAtual = nome;
   localStorage.setItem("filtroAgenda", nome);
   carregarHoje();
@@ -2420,6 +2589,26 @@ function filtrarProf(nome){
 
 // quando carregar o sistema
 function iniciarFiltro(){
+
+  if(ehBarbeiroLogado()){
+    const profissionalId = obterProfissionalIdLogado();
+
+    if(!profissionalId){
+      mostrarToast("Este usuário não possui profissional associado.");
+      return;
+    }
+
+    const nomeProfissional = barbeiro.value ||
+      localStorage.getItem("nome_usuario");
+
+    filtro.value = nomeProfissional;
+    filtro.disabled = true;
+    profissionalAtual = nomeProfissional;
+    carregarHoje();
+    return;
+  }
+
+  filtro.disabled = false;
 
   const salvo = localStorage.getItem("filtroAgenda");
 
@@ -2436,6 +2625,11 @@ function iniciarFiltro(){
 
 
 filtro.addEventListener("change", () => {
+
+  if(ehBarbeiroLogado()){
+    carregarHoje();
+    return;
+  }
 
   profissionalAtual = filtro.value;
 
@@ -3763,6 +3957,12 @@ function abrirServicos(){
 
 function abrirProfissionais(){
 
+  // Bloqueio adicional na interface para usuários que não são administradores.
+  if(localStorage.getItem("cargo") !== "Administrador"){
+    mostrarToast("Apenas administradores podem acessar Profissionais.");
+    return;
+  }
+
   abrirTela(
     "telaProfissionais"
   );
@@ -3791,6 +3991,25 @@ async function carregarProfissionaisSelect(){
     `;
 
   });
+
+  if(ehBarbeiroLogado()){
+    const profissionalId = obterProfissionalIdLogado();
+    const profissionalVinculado = data.find(
+      prof => Number(prof.id) === profissionalId
+    );
+
+    if(!profissionalVinculado){
+      barbeiro.disabled = true;
+      mostrarToast("Não foi encontrado o profissional associado a este usuário.");
+      return;
+    }
+
+    barbeiro.value = profissionalVinculado.nome;
+    barbeiro.disabled = true;
+    return;
+  }
+
+  barbeiro.disabled = false;
 
   const barbeiroSalvo =
   localStorage.getItem(
@@ -3837,8 +4056,7 @@ async function carregarProfissionaisFiltro(){
   const filtro =
   document.getElementById("filtro");
 
-  filtro.innerHTML =
-  '<option value="Todos">Todos</option>';
+  filtro.innerHTML = "";
 
   const { data, error } = await db
   .from("profissionais")
@@ -3847,6 +4065,32 @@ async function carregarProfissionaisFiltro(){
   .order("nome");
 
   if(error) return;
+
+  if(ehBarbeiroLogado()){
+    const profissionalId = obterProfissionalIdLogado();
+    const profissionalVinculado = data.find(
+      prof => Number(prof.id) === profissionalId
+    );
+
+    if(!profissionalVinculado){
+      filtro.disabled = true;
+      mostrarToast("Não foi encontrado o profissional associado a este usuário.");
+      return;
+    }
+
+    filtro.innerHTML = `
+      <option value="${profissionalVinculado.nome}">
+        ${profissionalVinculado.nome}
+      </option>
+    `;
+
+    filtro.value = profissionalVinculado.nome;
+    filtro.disabled = true;
+    return;
+  }
+
+  filtro.disabled = false;
+  filtro.innerHTML = '<option value="Todos">Todos</option>';
 
   data.forEach(prof => {
 
@@ -3858,20 +4102,14 @@ async function carregarProfissionaisFiltro(){
 
   });
 
+  const filtroSalvo = localStorage.getItem("filtroAgenda");
 
-
-const filtroSalvo =
-localStorage.getItem("filtroAgenda");
-
-if(
-  filtroSalvo &&
-  [...filtro.options]
-  .some(o => o.value === filtroSalvo)
-){
-  filtro.value = filtroSalvo;
-}
-
-
+  if(
+    filtroSalvo &&
+    [...filtro.options].some(o => o.value === filtroSalvo)
+  ){
+    filtro.value = filtroSalvo;
+  }
 
 }
 
@@ -6615,18 +6853,130 @@ function fecharPlayerTV(){
   ).style.display = "flex";
 
 }
+async function carregarProfissionaisConvite(){
+  const select = document.getElementById("profissionalConvite");
+  if(!select) return;
+
+  select.innerHTML = '<option value="">Carregando profissionais...</option>';
+
+  const { data, error } = await db.rpc("listar_profissionais_para_convite");
+
+  if(error){
+    console.error("Erro ao carregar profissionais para convite:", error);
+    select.innerHTML = '<option value="">Erro ao carregar profissionais</option>';
+    mostrarToast("Não foi possível carregar a lista de convites.");
+    return;
+  }
+
+  select.innerHTML = '<option value="">Selecione um profissional</option>';
+
+  (data || []).forEach(profissional => {
+    const option = document.createElement("option");
+    option.value = profissional.id;
+    option.textContent = profissional.nome;
+    select.appendChild(option);
+  });
+
+  if(!data || data.length === 0){
+    select.innerHTML = '<option value="">Todos os profissionais já possuem acesso ou convite</option>';
+    const botao = document.getElementById("btnGerarConvite");
+    if(botao) botao.disabled = true;
+  }else{
+    const botao = document.getElementById("btnGerarConvite");
+    if(botao) botao.disabled = false;
+  }
+}
+
+async function gerarConviteEmpresa(){
+  if(ehBarbeiroLogado()){
+    mostrarToast("Somente o administrador pode gerar convites.");
+    return;
+  }
+
+  const select = document.getElementById("profissionalConvite");
+  const profissionalId = Number(select?.value);
+
+  if(!Number.isInteger(profissionalId) || profissionalId <= 0){
+    mostrarToast("Selecione um profissional.");
+    return;
+  }
+
+  const botao = document.getElementById("btnGerarConvite");
+  const resultado = document.getElementById("resultadoConvite");
+  botao.disabled = true;
+  botao.textContent = "Gerando...";
+
+  try{
+    const { data, error } = await db.rpc("gerar_convite_empresa", {
+      p_profissional_id: profissionalId
+    });
+
+    if(error) throw error;
+
+    const convite = Array.isArray(data) ? data[0] : data;
+    if(!convite?.codigo){
+      throw new Error("O Supabase não retornou o código do convite.");
+    }
+
+    document.getElementById("codigoConviteGerado").textContent = convite.codigo;
+
+    const validade = convite.expira_em
+      ? new Date(convite.expira_em).toLocaleString("pt-BR")
+      : "48 horas";
+
+    document.getElementById("validadeConvite").textContent =
+      "Válido até: " + validade;
+
+    resultado.style.display = "block";
+    window.codigoConviteAtual = convite.codigo;
+    mostrarToast("Código de convite gerado!");
+  }catch(error){
+    console.error("Erro ao gerar convite:", error);
+    mostrarToast(error.message || "Não foi possível gerar o convite.");
+  }finally{
+    botao.disabled = false;
+    botao.textContent = "🔑 Gerar código de convite";
+  }
+}
+
+async function copiarCodigoConvite(){
+  const codigo = window.codigoConviteAtual;
+  if(!codigo) return;
+
+  try{
+    await navigator.clipboard.writeText(codigo);
+    mostrarToast("Código copiado!");
+  }catch(error){
+    const campo = document.createElement("textarea");
+    campo.value = codigo;
+    document.body.appendChild(campo);
+    campo.select();
+    document.execCommand("copy");
+    campo.remove();
+    mostrarToast("Código copiado!");
+  }
+}
+
 function abrirConfig(){
+  if(ehBarbeiroLogado()){
+    mostrarToast("Configurações disponíveis somente para administradores.");
+    return;
+  }
+
   abrirTela("telaConfig");
+  carregarProfissionaisConvite();
 }
 
 
 
 
 function abrirConfigPlanos(){
+if(ehBarbeiroLogado()) return;
 document.getElementById("telaConfigPlanos").style.display = "block";
   
 }
 function abrirConfigPopup(){
+if(ehBarbeiroLogado()) return;
 document.getElementById("telaConfigPopup").style.display = "block";
   
 }
@@ -6655,6 +7005,7 @@ function fecharTelaConfigPlanos(){
 }
 
 function abrirConfigEmpresa(){
+if(ehBarbeiroLogado()) return;
 document.getElementById("telaConfigEmpresa").style.display = "block";
   carregarConfiguracoes();
 }
