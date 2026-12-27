@@ -86,10 +86,13 @@ async function carregarAvatarProfissional(profissionalId){
   const avatar = document.getElementById("avatarProfissionalTopo");
   if(!avatar) return;
 
-  if(!profissionalId){
-    avatar.style.display = "none";
-    return;
-  }
+  // O administrador pode não ter profissional_id.
+  // Mantém o botão de perfil visível para permitir sair da conta.
+  avatar.style.display = "flex";
+  avatar.innerHTML = '<span class="material-symbols-rounded">person</span>';
+  avatar.title = "Perfil";
+
+  if(!profissionalId) return;
 
   const { data, error } = await db
     .from("profissionais")
@@ -110,7 +113,6 @@ async function carregarAvatarProfissional(profissionalId){
     avatar.replaceChildren(img);
     avatar.title = data.nome || "Perfil";
   }else{
-    avatar.innerHTML = '<span class="material-symbols-rounded">person</span>';
     avatar.title = data?.nome || "Perfil sem foto";
   }
 }
@@ -202,6 +204,12 @@ vibrar();
     .replace(/\s+/g, " ");
 } 
   
+function toggleMenuPerfil(){
+  const menu = document.getElementById("menuPerfilTopo");
+  if(!menu) return;
+  menu.style.display = menu.style.display === "none" || !menu.style.display ? "block" : "none";
+}
+
 async function sair(){
 
   vibrar();
@@ -2188,49 +2196,7 @@ if(
 
      dadosUpdate.status_plano =
        "ativo";
-const valorPlano =
-Number(valorr.value || 0);
 
-const vencimento =
-calcularVencimento(
-  dataInput.value
-)
-.toISOString()
-.split("T")[0];
-
-const { data, error } = await db
-.from("financeiro")
-.insert([{
-
-  empresa_id: empresaId,
-
-  cliente_id: clienteId || null,
-
-  nome_cliente: nomeFinal,
-
-  telefone: telefoneLimpo || null,
-
-  tipo: "plano",
-
-  descricao:
-  `Mensalidade ${planoDetectado.nome}`,
-
-  valor: Number(valorr.value || 0),
-
-  vencimento: vencimento,
-
-  status: "pendente",
-
-  forma_pagamento: pag.value,
-
-  observacao:
-  "Cobrança automática do plano"
-
-}])
-.select();
-
-console.log(data);
-console.log(error);
 
 
 }
@@ -3927,19 +3893,6 @@ function abrirClientes(){
 
 }
 
-// =========================
-// ABRIR FINANCEIRO
-// =========================
-
-async function abrirFinanceiro(){
-
-  abrirTela("telaFinanceiro");
-
-  await carregarFinanceiro();
-
-}
-
-
 async function abrirFinanceiros(){
 
   abrirTela("telaFinanceiros");
@@ -3947,6 +3900,14 @@ async function abrirFinanceiros(){
   
 
 }
+
+// ABRIR RELATÓRIO DE ENTRADAS DE PLANOS
+function abrirRelatorioEntradasPlanos(){
+
+  abrirTela("telaRelatorioEntradasPlanos");
+
+}
+
 
 
 function abrirServicos(){
@@ -5577,90 +5538,6 @@ async function abrirTelaVencimentos(){
 
 
 
-async function abrirFinanceiro(){
-
-  abrirTela("telaFinanceiro");
-
-  const box =
-  document.getElementById(
-    "financeiroConteudo"
-  );
-
-  box.innerHTML = "Carregando...";
-
-  const { data, error } =
-  await db
-  .from("financeiro")
-  .select("*")
-  .eq("empresa_id", empresaId)
-  .order("vencimento");
-
-  if(error){
-
-    box.innerHTML = error.message;
-    return;
-
-  }
-
-  if(!data.length){
-
-    box.innerHTML =
-    "Nenhuma cobrança";
-
-    return;
-  }
-
-  box.innerHTML = "";
-
-  data.forEach(item => {
-
-    const vencido =
-    new Date(item.vencimento)
-    < new Date();
-
-    box.innerHTML += `
-
-    <div class="cardTela">
-
-      <strong>
-        ${item.nome_cliente}
-      </strong>
-
-      <br><br>
-
-      💰 R$ ${item.valor}
-
-      <br>
-
-      📅 ${item.vencimento}
-
-      <br>
-
-      Status:
-      ${
-        item.status
-      }
-
-      <br><br>
-
-      <button
-      onclick="
-        marcarPago(${item.id})
-      ">
-
-        ✅ Marcar Pago
-
-      </button>
-
-    </div>
-
-    `;
-
-  });
-
-}
-
-
 async function carregarEntradasPlanos(){
 
   const dataInicial =
@@ -5817,161 +5694,6 @@ async function carregarEntradasPlanos(){
 }
 
 
-
-async function carregarFinanceiro(){
-
-  const box =
-  document.getElementById(
-    "listaFinanceiro"
-  );
-
-  box.innerHTML = "Carregando...";
-
-  const { data, error } =
-  await db
-  .from("financeiro")
-  .select("*")
-  .eq("empresa_id", empresaId)
-  .order("vencimento", {
-    ascending:true
-  });
-
-  if(error){
-
-    box.innerHTML = error.message;
-
-    return;
-  }
-
-  if(!data.length){
-
-    box.innerHTML =
-    "Nenhuma cobrança";
-
-    return;
-  }
-
-  box.innerHTML = "";
-
-  data.forEach(item => {
-
-    const vencido =
-    item.status !== "pago" &&
-    new Date(item.vencimento)
-    < new Date();
-
-    box.innerHTML += `
-
-    <div class="cardTela">
-
-      <strong>
-        ${item.nome_cliente}
-      </strong>
-
-      <br><br>
-
-      💰 R$ ${item.valor}
-
-      <br>
-
-      📅 ${new Date(
-        item.vencimento
-      ).toLocaleDateString()}
-
-      <br><br>
-
-      <span style="
-        color:${
-          item.status === "pago"
-          ? "#22c55e"
-          : vencido
-          ? "#ef4444"
-          : "#facc15"
-        };
-        font-weight:700;
-      ">
-
-        ${
-          item.status === "pago"
-          ? "Pago"
-          : vencido
-          ? "Vencido"
-          : "Pendente"
-        }
-
-      </span>
-
-    </div>
-
-    `;
-
-  });
-
-}
-
-
-
-async function marcarPago(id){
-
-  await db
-  .from("financeiro")
-  .update({
-
-    status:"pago",
-
-    data_pagamento:
-    new Date()
-
-  })
-   .eq("empresa_id", empresaId)
-  .eq("id", id);
-
-  mostrarToast("Pagamento confirmado");
-
-  abrirFinanceiro();
-
-}
-
-
-function cobrarWhatsapp(
- telefone,
- nome,
- valor
-){
-
- if(
-   !telefone ||
-   telefone === "0"
- ){
-
-   mostrarToast(
-     "Telefone não cadastrado"
-   );
-
-   return;
- }
-
- const msg =
-`Olá ${nome} 👋
-
-Seu plano da barbearia venceu.
-
-💰 Valor: R$ ${valor}
-
-PIX:
-CHAVE_PIX_AQUI
-
-Link:
-LINK_AQUI`;
-
- const url =
-`https://wa.me/55${telefone}?text=${
- encodeURIComponent(msg)
-}`;
-
- window.open(url,"_blank");
-
-}
 
 const YOUTUBE_API_KEY = "AIzaSyCPxUdGtcFYtXMha7K5E9JaS2khDJXX8LU";
 
@@ -7891,3 +7613,5 @@ iniciarFiltro()
 
 document.getElementById("sidebar").addEventListener("mousemove", iniciarAutoFecharMenu);
 document.getElementById("sidebar").addEventListener("click", iniciarAutoFecharMenu);
+
+
