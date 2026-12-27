@@ -1,456 +1,521 @@
 
-/* ========================================== */
-/* VARIÁVEIS DE CORES                         */
-/* ========================================== */
+/* ==================================================
+   1. VARIÁVEIS DE CORES E TEMAS
+================================================== */
+
 :root {
   --bg-principal: #050b16;
   --bg-card: #0f172a;
   --bg-elemento: #111827;
+  --bg-sidebar: #0f172a;
   --texto: #ffffff;
+  --texto2: #ffffff;
   --borda: #1d4ed8;
-  
-  --bg-sidebar:#0f172a;
-
 }
 
-/* Regras quando o Modo Claro estiver ativo */
 body.light-theme {
-  --bg-principal: #f1f5f9;
-  --bg-card: #ffffff;
-  --bg-elemento: #e2e8f0;
-  --texto: #0f172a;
-  --borda: #cbd5e1;
-  
-  --bg-sidebar:#2563eb; /* azul */
-
-}
-/* ========================================== */
-/* VARIÁVEIS DE CORES                         */
-/* ========================================== */
-
-
-/* Regras quando o Modo Claro estiver ativo */
-/* Regras para o Modo Claro (Branco + Azul) */
-body.light-theme {
-  --bg-principal:#fff;/* Fundo principal totalmente branco */
-  --bg-card:#eff6ff ;     /* Fundo de cabeçalhos/modais em branco suave */
-  --bg-elemento: #fff;  /* Fundo dos cards em azul bem claro */
-  --texto: #000000; 
-  
-   --texto2: #000154;         /* Texto escuro para dar contraste no fundo branco */
-  --borda: #2563eb;        /* Bordas em azul vibrante */
+  --bg-principal: #fff;
+  --bg-card: #eff6ff;
+  --bg-elemento: #fff;
+  --bg-sidebar: #2563eb;
+  --texto: #000000;
+  --texto2: #000154;
+  --borda: #2563eb;
 }
 
+/* ==================================================
+   2. CONFIGURAÇÕES GERAIS
+================================================== */
 
-body.light-theme .card {
-  box-shadow: 2px 1px 2px #2563eb;
+* {
+  box-sizing: border-box;
 }
 
-*{box-sizing:border-box}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg-principal);
+  color: var(--texto);
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ==================================================
+   3. CABEÇALHO E IDENTIDADE VISUAL
+================================================== */
+
+header {
+  background: var(--bg-card);
+  padding: 14px;
+  position: sticky;
+  top: 0;
+  border-bottom: 2px solid var(--borda);
+}
 
 #corTopo {
   background-color: #111827;
   width: 100%;
   padding: 14px;
-  transition: background-color 0.3s; /* Transição suave na troca */
+  transition: background-color 0.3s;
 }
 
-/* Fica Azul quando a classe do Modo Claro estiver ativa no body */
 body.light-theme #corTopo {
-  background-color: #2563eb; /* Cor azul */
+  background-color: #2563eb;
 }
 
-
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background: var(--bg-principal);
-  color: var(--texto);
-  transition: background 0.3s, color 0.3s;
-}
-header{
-  background: var(--bg-card);
-  padding:14px;
-  position:sticky;
-  top:0;
-  border-bottom:2px solid var(--borda);
-}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:700}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.card{
-  
-  background: var(--bg-elemento);
-   box-shadow: 0px 0px 1px #2563eb;
-  color: var(--texto);
-  padding:8px 5px;
-  border-radius:12px;
-  text-align:center;
-/* Garante alinhamento à esquerda com espaçamento entre o ícone e o texto */
-
+.top {
   display: flex;
-  
-  
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
 }
 
+.brand {
+  font-weight: 700;
+}
 
+#logo1 {
+  width: 150px;
+  height: 40px;
+}
 
+#avatarProfissionalTopo {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #00bfff;
+  flex-shrink: 0;
+}
 
 /* ==================================================
-   LOADING NORMAL
-   Usado durante o funcionamento do sistema
-   NÃO possui animação
+   4. CARDS E ESTATÍSTICAS
+================================================== */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.card {
+  background: var(--bg-elemento);
+  box-shadow: 0 0 1px #2563eb;
+  color: var(--texto);
+  padding: 8px 5px;
+  border-radius: 12px;
+  text-align: center;
+  display: flex;
+}
+
+body.light-theme .card {
+  box-shadow: 2px 1px 2px #2563eb;
+}
+
+/* ==================================================
+   5. LOADING NORMAL
 ================================================== */
 
 .loading {
   position: fixed;
   inset: 0;
-  z-index: 9998;
-
-  display: flex;
-  align-items: center;
+  z-index: 99999;
+  display: none;
   justify-content: center;
-
-  overflow: hidden;
-
-  background:
-    radial-gradient(
-      circle at 50% 40%,
-      rgba(255,255,255,0.06),
-      transparent 35%
-    ),
-    #050505;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.6);
 }
 
+.loading-box {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  padding: 25px;
+  border-radius: 16px;
+  text-align: center;
+  min-width: 220px;
+  color: black;
+}
+
+.spinner {
+  width: 45px;
+  height: 45px;
+  border: 5px solid #eee;
+  border-top: 5px solid #f97316;
+  border-radius: 50%;
+  animation: girar 1s linear infinite;
+  margin: auto;
+  margin-bottom: 15px;
+}
 
 /* ==================================================
-   BOOT LOADING
-   Tela inicial do sistema
-   COM fundo animado
+   6. BOOT LOADING / TELA INICIAL
 ================================================== */
 
 .boot-loading {
   position: fixed;
   inset: 0;
-  z-index: 9999;
-
+  z-index: 99999999;
   display: flex;
-  align-items: center;
   justify-content: center;
-
+  align-items: center;
   overflow: hidden;
-
   background:
-    radial-gradient(
-      circle at 20% 30%,
-      rgba(255,255,255,0.12),
-      transparent 30%
-    ),
-    radial-gradient(
-      circle at 80% 70%,
-      rgba(255,255,255,0.10),
-      transparent 30%
-    ),
-    linear-gradient(
-      135deg,
-      #020202,
-      #151515,
-      #030303
-    );
+    radial-gradient(circle at 20% 30%,
+      rgba(255,255,255,0.12), transparent 30%),
+    radial-gradient(circle at 80% 70%,
+      rgba(255,255,255,0.10), transparent 30%),
+    linear-gradient(135deg, #020202, #151515, #030303);
+  transition: .4s;
 }
-
-
-/* ==================================================
-   LUZES GRANDES EM MOVIMENTO
-================================================== */
 
 .boot-loading::before {
-
   content: "";
-
   position: absolute;
-
   inset: -50%;
-
   background:
-
-    radial-gradient(
-      circle at 20% 30%,
-      rgba(255,255,255,0.32),
-      transparent 22%
-    ),
-
-    radial-gradient(
-      circle at 80% 70%,
-      rgba(255,255,255,0.26),
-      transparent 25%
-    ),
-
-    radial-gradient(
-      circle at 50% 50%,
-      rgba(255,255,255,0.14),
-      transparent 35%
-    );
-
+    radial-gradient(circle at 20% 30%,
+      rgba(255,255,255,0.32), transparent 22%),
+    radial-gradient(circle at 80% 70%,
+      rgba(255,255,255,0.26), transparent 25%),
+    radial-gradient(circle at 50% 50%,
+      rgba(255,255,255,0.14), transparent 35%);
   filter: blur(10px);
-
-  animation:
-    movimentoFundo
-    10s
-    ease-in-out
-    infinite
-    alternate;
+  animation: movimentoFundo 10s ease-in-out infinite alternate;
 }
 
-
-/* ==================================================
-   PARTÍCULAS
-================================================== */
-
 .boot-loading::after {
-
   content: "";
-
   position: absolute;
-
   inset: 0;
-
   background-image:
-
-    radial-gradient(
-      circle,
-      rgba(255,255,255,0.30) 1px,
-      transparent 1px
-    ),
-
-    radial-gradient(
-      circle,
-      rgba(255,255,255,0.18) 1px,
-      transparent 1px
-    );
-
-  background-size:
-    90px 90px,
-    140px 140px;
-
-  background-position:
-    0 0,
-    40px 70px;
-
-  animation:
-    particulasMovendo
-    18s
-    linear
-    infinite;
-
+    radial-gradient(circle, rgba(255,255,255,0.30) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255,255,255,0.18) 1px, transparent 1px);
+  background-size: 90px 90px, 140px 140px;
+  background-position: 0 0, 40px 70px;
+  animation: particulasMovendo 18s linear infinite;
   opacity: 0.65;
 }
 
-
-/* ==================================================
-   MOVIMENTO DAS LUZES
-================================================== */
-
-@keyframes movimentoFundo {
-
-  0% {
-    transform:
-      translate(-8%, -6%)
-      scale(1);
-  }
-
-  25% {
-    transform:
-      translate(4%, 2%)
-      scale(1.06);
-  }
-
-  50% {
-    transform:
-      translate(8%, -3%)
-      scale(1.10);
-  }
-
-  75% {
-    transform:
-      translate(-3%, 7%)
-      scale(1.06);
-  }
-
-  100% {
-    transform:
-      translate(-7%, 4%)
-      scale(1.02);
-  }
-
-}
-
-
-/* ==================================================
-   MOVIMENTO DAS PARTÍCULAS
-================================================== */
-
-@keyframes particulasMovendo {
-
-  from {
-
-    background-position:
-      0 0,
-      40px 70px;
-
-  }
-
-  to {
-
-    background-position:
-      180px 180px,
-      -120px 220px;
-
-  }
-
-}
-
-
-/* ==================================================
-   CONTEÚDO DO LOADING
-================================================== */
-
-.loading-box,
 .boot-box {
-
   position: relative;
-
   z-index: 2;
-
+  text-align: center;
 }
 
+.boot-spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid #1e293b;
+  border-top: 6px solid #3b82f6;
+  border-radius: 50%;
+  animation: girar 1s linear infinite;
+  margin: auto;
+  margin-bottom: 20px;
+}
 
-/* ==================================================
-   ENCERRAMENTO DO BOOT
-   Seu JavaScript já usa:
-   .classList.add("hide")
-================================================== */
+.skeleton {
+  height: 20px;
+  border-radius: 8px;
+  background: #1e293b;
+  animation: pulse 1s infinite;
+}
+
+.skeleton-card {
+  height: 52px;
+  border-radius: 12px;
+  background: #111827;
+  animation: pulse 1s infinite;
+}
 
 .boot-loading.hide {
-
   opacity: 0;
-
   visibility: hidden;
-
   pointer-events: none;
-
-  transition:
-    opacity 0.5s ease,
-    visibility 0.5s ease;
+  transition: opacity .5s ease, visibility .5s ease;
 }
-
-
-/* Para a animação quando o boot for encerrado */
 
 .boot-loading.hide::before,
 .boot-loading.hide::after {
-
   animation: none !important;
-
 }
 
+/* ==================================================
+   7. ANIMAÇÕES GERAIS
+================================================== */
 
+@keyframes girar {
+  100% {
+    transform: rotate(360deg);
+  }
+}
 
-.wrap{padding:12px}.toolbar{display:flex;gap:8px;margin-bottom:10px}.toolbar input,.toolbar select,.toolbar button{padding:10px;border:none;border-radius:10px}.toolbar button{background:#1d4ed8;color:#fff}.slot{display:grid;grid-template-columns:70px 1fr;gap:8px;margin-bottom:8px}
+@keyframes movimentoFundo {
+  0% {
+    transform: translate(-8%, -6%) scale(1);
+  }
+
+  25% {
+    transform: translate(4%, 2%) scale(1.06);
+  }
+
+  50% {
+    transform: translate(8%, -3%) scale(1.10);
+  }
+
+  75% {
+    transform: translate(-3%, 7%) scale(1.06);
+  }
+
+  100% {
+    transform: translate(-7%, 4%) scale(1.02);
+  }
+}
+
+@keyframes particulasMovendo {
+  from {
+    background-position: 0 0, 40px 70px;
+  }
+
+  to {
+    background-position: 180px 180px, -120px 220px;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: .5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(.9);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeTela {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes onda {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes pulsar {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+/* ==================================================
+   8. AGENDA E HORÁRIOS
+================================================== */
+
+.wrap {
+  padding: 12px;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 105px 145px;
+  gap: 8px;
+  margin-bottom: 10px;
+  align-items: center;
+  width: 100%;
+}
+
+.toolbar input,
+.toolbar select,
+.toolbar button {
+  height: 35px !important;
+  min-height: 35px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0 8px;
+  margin: 0;
+  border: none;
+  border-radius: 10px;
+}
+
+.toolbar button {
+  background: #1d4ed8;
+  color: #fff;
+  justify-content: center;
+}
+
+.toolbar input[type="date"] {
+  width: 145px;
+  padding: 0 6px;
+}
+
+.slot {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
 
 .time {
   padding-top: 14px;
-  color: #ffffff;
-  transition: color 0.3s;
-   color: var(--texto2);
+  color: var(--texto2);
+  transition: color .3s;
 }
 
-/* Regra específica para quando o Modo Claro estiver ativo */
 body.light-theme .time {
   color: #0f172a;
-  font-weight: bold; /* Ativa o negrito no modo claro */
+  font-weight: bold;
 }
 
-
-
-.cell{
-  min-height:52px;
-  background:var(--bg-elemento);
-  border:1px solid var(--borda);
-  border-radius:12px;
-  padding:8px;
-  transition:background .3s,border .3s;
-
-  display:block;
-
+.cell {
+  min-height: 52px;
+  background: var(--bg-elemento);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 8px;
+  transition: background .3s, border .3s;
+  display: block;
 }
-  
-.free{
-  background:var(--bg-elemento);
-  color:var(--texto);
 
-  display:flex;
-  align-items:center;
-  gap:8px;
+.free {
+  background: var(--bg-elemento);
+  color: var(--texto);
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-  
-  .booking{border-radius:10px;padding:8px;font-weight:700}.c1{background:#16a34a}.c2{background:#2563eb}.c3{background:#eab308;color:#111}.c4{background:#dc2626}.small{font-size:12px;font-weight:400}.fab{position:fixed;right:16px;bottom:16px;background:#1d4ed8;border:none;color:#fff;width:56px;height:56px;border-radius:50%;font-size:28px}
 
+.booking {
+  border-radius: 10px;
+  padding: 8px;
+  font-weight: 700;
+}
 
-.modal{position:fixed;
-       inset:0;background:#0008;
-       display:none;align-items:center;justify-content:center;padding:12px;
-      }
+.c1 { background: #16a34a; }
+.c2 { background: #2563eb; }
+.c3 { background: #eab308; color: #111; }
+.c4 { background: #dc2626; }
 
-#modal{
+.small {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  background: #1d4ed8;
+  border: none;
+  color: #fff;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-size: 28px;
+}
+
+/* ==================================================
+   9. MODAIS E CAIXAS
+================================================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+#modal {
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
 
-
-
-.box{width:100%;max-width:420px;background:#0f172a;border-radius:16px;padding:14px}.box h3{margin-top:0}.box input,.box select,.box textarea{width:100%;margin:6px 0;padding:10px;border:none;border-radius:10px}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions{display:flex;gap:8px;margin-top:8px}.actions button{flex:1;padding:10px;border:none;border-radius:10px}.save{background:#1d4ed8;color:#fff}.cancel{background:#374151;color:#fff}
-
-.loading{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,0.6);
-  display:none;
-  justify-content:center;
-  align-items:center;
-  z-index:99999;
+.box {
+  width: 100%;
+  max-width: 420px;
+  background: #0f172a;
+  border-radius: 16px;
+  padding: 14px;
 }
 
-.loading-box{
-  position:absolute;
-  left:50%;
-  top:50%;
-  transform:translate(-50%, -50%);
-
-  background:#fff;
-  padding:25px;
-  border-radius:16px;
-  text-align:center;
-  min-width:220px;
-  color:black;
+.box h3 {
+  margin-top: 0;
 }
 
-.spinner{
-  width:45px;
-  height:45px;
-  border:5px solid #eee;
-  border-top:5px solid #f97316;
-  border-radius:50%;
-  animation:girar 1s linear infinite;
-  margin:auto;
-  margin-bottom:15px;
+.box input,
+.box select,
+.box textarea {
+  width: 100%;
+  margin: 6px 0;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
 }
 
-@keyframes girar{
-  100%{
-    transform:rotate(360deg);
-  }
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.actions button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+}
+
+.save {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.cancel {
+  background: #374151;
+  color: #fff;
+}
 
 .modal-content {
   background: white;
@@ -459,1094 +524,690 @@ body.light-theme .time {
   margin: 100px auto;
   padding: 15px;
   border-radius: 10px;
-  
 }
 
 .item {
-  padding: 10px;
+  padding: 12px;
   border-bottom: 1px solid #ddd;
   cursor: pointer;
-  color:black;
+  color: black;
 }
 
 .item:hover {
   background: #f0f0f0;
 }
 
+/* ==================================================
+   10. SIDEBAR E MENU LATERAL
+================================================== */
 
-/* ========================= */
-/* SIDEBAR NOVA */
-/* ========================= */
-
-.sidebar{
-
-  position:fixed;
-
-  top:0;
-
-  left:-320px;
-
-  width:280px;
-
-  height:100%;
-
- 
-  background:var(--bg-sidebar);
-
-
-  z-index:9999999;
-
-  padding:18px;
-
-  display:flex;
-
-  flex-direction:column;
-
-  gap:10px;
-
-  transition:.25s;
-
-  border-right:1px solid #1d4ed8;
-
-  overflow-y:auto;
-
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -320px;
+  width: 280px;
+  height: 100%;
+  background: var(--bg-sidebar);
+  z-index: 9999999;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: .25s;
+  border-right: 1px solid #1d4ed8;
+  overflow-y: auto;
 }
 
-/* ATIVO */
-
-.sidebar.ativo{
-  left:0;
+.sidebar.ativo {
+  left: 0;
 }
 
-/* TITULO */
-
-.sidebar h2{
-
-  margin:0;
-
-  color:#fff;
-
-  font-size:22px;
-
+.sidebar h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 22px;
 }
 
-/* BOTÕES */
-
-.sidebar button{
-
-  border:none;
-
- 
-  background:var(--bg-card);
-
-
+.sidebar button {
+  border: none;
+  background: var(--bg-card);
   color: var(--texto);
-
-  padding:14px;
-
-  border-radius:14px;
-
-  font-size:15px;
-
-  font-weight:600;
-
-  display:flex;
-
-  align-items:center;
-
-  justify-content:space-between;
-
-  transition:.2s;
-
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: .2s;
 }
 
-/* HOVER */
-
-.sidebar button:active{
-
-  transform:scale(.98);
-
-  background:#1d4ed8;
-
+.sidebar button:active {
+  transform: scale(.98);
+  background: #1d4ed8;
 }
 
-/* SCROLL */
-
-.sidebar::-webkit-scrollbar{
-  width:4px;
+.sidebar::-webkit-scrollbar {
+  width: 4px;
 }
 
-.sidebar::-webkit-scrollbar-thumb{
-  background:#1d4ed8;
-  border-radius:999px;
+.sidebar::-webkit-scrollbar-thumb {
+  background: #1d4ed8;
+  border-radius: 999px;
 }
 
-/* BADGE */
-
-#badgeNotif{
-
-  min-width:22px;
-
-  text-align:center;
-
+#badgeNotif {
+  min-width: 22px;
+  text-align: center;
 }
 
-/* OVERLAY */
-
-.overlayMenu{
-
-  position:fixed;
-
-  inset:0;
-
-background:rgba(0,0,0,.5);
-  z-index:99;
-
-  display:none;
-
+.overlayMenu {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 99;
+  display: none;
 }
 
-/* MOSTRAR */
-
-.overlayMenu.show{
-  display:block;
+.overlayMenu.show {
+  display: block;
 }
 
+/* ==================================================
+   11. TOAST E CONFIRMAÇÕES
+================================================== */
 
-
-
-
-
-
-
-/* TOAST */
-
-.toast{
-  position:fixed;
-  bottom:20px;
-  left:50%;
-  transform:translateX(-50%);
-  background:#111827;
-  color:#fff;
-  padding:14px 18px;
-  border-radius:12px;
-  z-index:999999;
-  opacity:0;
-  pointer-events:none;
-  transition:.3s;
-  font-weight:600;
-  border:1px solid #374151;
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111827;
+  color: #fff;
+  padding: 14px 18px;
+  border-radius: 12px;
+  z-index: 999999;
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s;
+  font-weight: 600;
+  border: 1px solid #374151;
 }
 
-.toast.show{
-  opacity:1;
-  bottom:35px;
+.toast.show {
+  opacity: 1;
+  bottom: 35px;
 }
 
-/* MODAL */
-
-.confirm-modal{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.6);
-  display:none;
-  justify-content:center;
-  align-items:center;
-  z-index:999999;
-  padding:15px;
+.confirm-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999999;
+  padding: 15px;
 }
 
-.confirm-box{
-  width:100%;
-  max-width:350px;
-  background:#0f172a;
-  border-radius:18px;
-  padding:20px;
-  color:#fff;
-  animation:pop .2s ease;
+.confirm-box {
+  width: 100%;
+  max-width: 350px;
+  background: #0f172a;
+  border-radius: 18px;
+  padding: 20px;
+  color: #fff;
+  animation: pop .2s ease;
 }
 
-.confirm-box h3{
-  margin-top:0;
+.confirm-box h3 {
+  margin-top: 0;
 }
 
-.confirm-actions{
-  display:flex;
-  gap:10px;
-  margin-top:20px;
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
 }
 
-.confirm-actions button{
-  flex:1;
-  padding:12px;
-  border:none;
-  border-radius:10px;
-  font-weight:700;
+.confirm-actions button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
 }
 
-.btn-cancelar{
-  background:#374151;
-  color:#fff;
+.btn-cancelar {
+  background: #374151;
+  color: #fff;
 }
 
-.btn-confirmar{
-  background:#dc2626;
-  color:#fff;
+.btn-confirmar {
+  background: #dc2626;
+  color: #fff;
 }
 
-@keyframes pop{
-  from{
-    transform:scale(.9);
-    opacity:0;
-  }
-  to{
-    transform:scale(1);
-    opacity:1;
-  }
-}
-.boot-loading{
-  position:fixed;
-  inset:0;
-  background:#050b16;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  z-index:99999999;
-  transition:.4s;
+/* ==================================================
+   12. TELAS FULLSCREEN DO SISTEMA
+================================================== */
+
+.telaSistema {
+  position: fixed;
+  inset: 0;
+  background: #050b16;
+  z-index: 999999;
+  overflow-y: auto;
+  display: none;
+  flex-direction: column;
+  animation: fadeTela .2s ease;
 }
 
-.boot-loading.hide{
-  opacity:0;
-  visibility:hidden;
+.telaSistema.ativa {
+  display: flex;
 }
 
-.boot-box{
-  text-align:center;
+.topTela {
+  position: sticky;
+  top: 0;
+  background: #0f172a;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #1d4ed8;
+  z-index: 10;
 }
 
-.boot-spinner{
-  width:60px;
-  height:60px;
-  border:6px solid #1e293b;
-  border-top:6px solid #3b82f6;
-  border-radius:50%;
-  animation:girar 1s linear infinite;
-  margin:auto;
-  margin-bottom:20px;
+.topTela h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #fff;
 }
 
-.skeleton{
-  height:20px;
-  border-radius:8px;
-  background:#1e293b;
-  animation:pulse 1s infinite;
+.topTela button {
+  border: none;
+  background: #1d4ed8;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
 }
 
-.skeleton-card{
-  height:52px;
-  border-radius:12px;
-  background:#111827;
-  animation:pulse 1s infinite;
+.conteudoTela {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
-
-@keyframes pulse{
-
-  0%{
-    opacity:.5;
-  }
-
-  50%{
-    opacity:1;
-  }
-
-  100%{
-    opacity:.5;
-  }
-
-}
-#listaServicos{
-  overflow-y:auto;
-  height:400px;
-}
-/* ========================= */
-/* TELAS FULLSCREEN */
-/* ========================= */
-
-.telaSistema{
-
-  position:fixed;
-
-  inset:0;
-
-  background:#050b16;
-
-  z-index:999999;
-
-  overflow-y:auto;
-
-  display:none;
-
-  flex-direction:column;
-
-  animation:fadeTela .2s ease;
-
-}
-
-/* ATIVA */
-
-.telaSistema.ativa{
-  display:flex;
-}
-
-/* TOPO */
-
-.topTela{
-
-  position:sticky;
-
-  top:0;
-
-  background:#0f172a;
-
-  padding:15px;
-
-  display:flex;
-
-  align-items:center;
-
-  gap:12px;
-
-  border-bottom:1px solid #1d4ed8;
-
-  z-index:10;
-
-}
-
-/* TITULO */
-
-.topTela h2{
-
-  margin:0;
-
-  font-size:18px;
-
-  color:#fff;
-
-}
-
-/* BOTÃO VOLTAR */
-
-.topTela button{
-
-  border:none;
-
-  background:#1d4ed8;
-
-  color:#fff;
-
-  padding:10px 14px;
-
-  border-radius:10px;
-
-  font-weight:700;
-
-}
-
-/* CONTEÚDO */
-
-.conteudoTela{
-
-  padding:15px;
-
-  display:flex;
-
-  flex-direction:column;
-
-  gap:12px;
-
-}
-
-/* INPUTS */
 
 .conteudoTela input,
 .conteudoTela select,
-.conteudoTela textarea{
-
-  width:100%;
-
-  padding:12px;
-
-  border:none;
-
-  border-radius:12px;
-
-  background:#111827;
-
-  color:#fff;
-
+.conteudoTela textarea {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #111827;
+  color: #fff;
 }
 
-/* BOTÕES */
-
-.conteudoTela button{
-
-  border:none;
-
-  background:#1d4ed8;
-
-  color:#fff;
-
-  padding:12px;
-
-  border-radius:12px;
-
-  font-weight:700;
-
+.conteudoTela button {
+  border: none;
+  background: #1d4ed8;
+  color: #fff;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 700;
 }
 
-/* CARDS */
-
-.cardTela{
-
-  background:#111827;
-
-  border:1px solid #1f2937;
-
-  border-radius:16px;
-
-  padding:14px;
-
+.cardTela {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 16px;
+  padding: 14px;
 }
 
-/* SCROLL */
-
-.telaSistema::-webkit-scrollbar{
-  width:4px;
+.telaSistema::-webkit-scrollbar {
+  width: 4px;
 }
 
-.telaSistema::-webkit-scrollbar-thumb{
-  background:#1d4ed8;
-  border-radius:999px;
+.telaSistema::-webkit-scrollbar-thumb {
+  background: #1d4ed8;
+  border-radius: 999px;
 }
 
-/* ANIMAÇÃO */
+/* ==================================================
+   13. PLAYER YOUTUBE E PLAYLIST
+================================================== */
 
-@keyframes fadeTela{
-
-  from{
-
-    opacity:0;
-
-    transform:translateY(10px);
-
-  }
-
-  to{
-
-    opacity:1;
-
-    transform:translateY(0);
-
-  }
-
+#buscaYoutube {
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
 }
 
-
-</button>
-#buscaYoutube{
-  width:100%;
-  padding:12px;
-  box-sizing:border-box;
+#resultadosYoutube {
+  margin-top: 10px;
 }
 
-#resultadosYoutube{
-  margin-top:10px;
+.itemResultado {
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  cursor: pointer;
 }
 
-.itemResultado{
-  padding:10px;
-  margin-bottom:5px;
-  border:1px solid #ddd;
-  cursor:pointer;
+.itemResultado:hover {
+  background: #375402;
 }
 
-.itemResultado:hover{
-  background:#375402;
+.itemPlaylist {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
 }
 
-.itemPlaylist{
-  padding:10px;
-  border-bottom:1px solid #ddd;
+.musicaAtual {
+  background: #00f03e;
+  font-weight: bold;
 }
 
-.musicaAtual{
-  background:#00f03e;
-  font-weight:bold;
-}
-.itemPlaylist{
-  display:flex;
-  align-items:center;
+.btnRemoverPlaylist {
+  margin-left: auto;
 }
 
-.btnRemoverPlaylist{
-  margin-left:auto;
-}
 .btnAdicionar,
-.btnPlayAgora{
-
+.btnPlayAgora {
   height: 30px;
-  margin:0px ;
-  padding: 0px 9px !important
-  
-  
+  margin: 0;
+  padding: 0 9px !important;
 }
 
-#loadingPlayer{
-  text-align:center;
-  padding:20px;
+.videoBox {
+  display: flex;
+  gap: 10px;
+  background: #000;
+  padding: 10px;
+  border-radius: 10px;
+  align-items: center;
+  color: #fff;
 }
 
-.modalListas{
-  position:fixed;
-  inset:0;
-
-  background:
-  rgba(0,0,0,.7);
-
-  display:flex;
-
-  align-items:center;
-  justify-content:center;
-color: black;
-  z-index:999999999;
+.thumbYoutube {
+  width: 120px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
-.boxModalListas{
-
-  background:#fff;
-
-  padding:20px;
-
-  border-radius:12px;
-
-  width:90%;
-  max-width:400px;
-
+.infoVideo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-
-#listaDestino div{
-
-  padding:12px;
-
-  border:1px solid #ddd;
-
-  margin:8px 0;
-
-  cursor:pointer;
-
-  border-radius:8px;
-
-}
-.pastaAtiva{
-  background:#1e88e5;
-  color:white;
-  font-weight:bold;
+.botoesVideo {
+  display: flex;
+  gap: 8px;
 }
 
-#bolhaPlayer{
-
-  display:none;
-
-  position:fixed;
-
-  right:20px;
-
-  bottom:120px;
-
-  width:60px;
-
-  height:60px;
-
-  border-radius:50%;
-
-  background:#fefefe;
-
-  color:#fff;
-
-  font-size:28px;
-
-  cursor:pointer;
-
-  z-index:9999999999;
-
-  align-items:center;
-
-  justify-content:center;
-
-}
-
-
-#bolhaPlayer::after{
-
-  content:"";
-
-  position:absolute;
-
-  inset:-6px;
-
-  border-radius:50%;
-
-  border:2px solid #fff;
-
-  animation:
-  onda 2s infinite;
-
-}
-
-@keyframes onda{
-
-  0%{
-    transform:scale(1);
-    opacity:1;
-  }
-
-  100%{
-    transform:scale(1.6);
-    opacity:0;
-  }
-
-}
-.cardProfissional{
-
-  display:flex;
-  align-items:center;
-  gap:15px;
-
-  background:#0f172a;
-
-  padding:12px;
-
-  margin-bottom:10px;
-
-  border-radius:14px;
-
-  border:1px solid #1e293b;
-
-}
-
-.fotoProf{
-
-  width:70px;
-  height:70px;
-
-  border-radius:50%;
-
-  object-fit:cover;
-
-  flex-shrink:0;
-
-}
-
-.infoProf{
-
-  flex:1;
-
-}
-
-.nomeProf{
-
-  font-size:18px;
-  font-weight:700;
-
-}
-
-.foneProf{
-
-  color:#94a3b8;
-
-  margin-top:4px;
-
-}
-
-.cardFidelidade{
-  background:#111827;
-  border-radius:16px;
-  padding:16px;
-  margin-bottom:12px;
-  position:relative;
-}
-
-.nomeFid{
-  font-size:18px;
-  font-weight:bold;
-  margin-bottom:8px;
-}
-
-.statusFid{
-  color:#f59e0b;
-  margin-bottom:8px;
-}
-
-.cortesFid{
-  margin-bottom:12px;
-  color:#d1d5db;
-}
-
-.acoesFid{
-  display:flex;
-  gap:10px;
-}
-
-.acoesFid button{
-  flex:1;
-}
-
-.alertaFidelidade{
-  background:#22c55e;
-  color:#fff;
-  padding:12px;
-  border-radius:12px;
-  margin-bottom:12px;
-  text-align:center;
-  font-weight:bold;
-
-  animation:pulsar 1.5s infinite;
-}
-
-@keyframes pulsar{
-
-  0%{
-    transform:scale(1);
-  }
-
-  50%{
-    transform:scale(1.03);
-  }
-
-  100%{
-    transform:scale(1);
-  }
-
-}
-.cardPremiado{
-  border:2px solid #f59e0b;
-  box-shadow:0 0 15px rgba(245,158,11,.4);
-}
-.avisoProximoPremio{
-  color:#f59e0b;
-  font-weight:bold;
-  margin-top:8px;
-}
-.cardQuasePremiado{
-  border:2px solid #f59e0b;
-  box-shadow:0 0 12px rgba(245,158,11,.4);
-}
-
-.cardPlano{
-
-    
-    border-radius:12px;
-    padding:15px;
-    margin-top:15px;
-    box-shadow:0 2px 8px rgba(0,0,0,.15);
-
-}
-
-.tituloPlano{
-
-    font-size:20px;
-    font-weight:bold;
-    margin-bottom:8px;
-
-}
-
-.subPlano{
-
-    color:#555;
-    margin-bottom:10px;
-
-}
-
-.precoPlano{
-
-    color:#2b8a3e;
-    font-size:22px;
-    font-weight:bold;
-    margin-bottom:10px;
-
-}
-
-.statusPlano{
-
-    font-weight:bold;
-
-}
-
-
-.itemResultado{
-  margin-bottom:10px;
-}
-
-.videoBox{
-  display:flex;
-  gap:10px;
-  background:#000;
-  padding:10px;
-  border-radius:10px;
-  align-items:center;
-  color:#fff;
-}
-
-.thumbYoutube{
-  width:120px;
-  height:70px;
-  object-fit:cover;
-  border-radius:8px;
-}
-
-.infoVideo{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-
-.botoesVideo{
-  display:flex;
-  gap:8px;
+#loadingPlayer {
+  text-align: center;
+  padding: 20px;
 }
 
 .btnPlayAgora,
-.btnAdicionar{
-  padding:6px 10px;
-  border:none;
-  border-radius:6px;
-  cursor:pointer;
-  font-size:12px;
+.btnAdicionar {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
 }
 
-.cardCliente{
-  background:transparent;
-  padding:15px;
-  border-radius:12px;
+/* ==================================================
+   14. BOLHA FLUTUANTE DO PLAYER
+================================================== */
+
+#bolhaPlayer {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: 120px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #fefefe;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 9999999999;
+  align-items: center;
+  justify-content: center;
+}
+
+#bolhaPlayer::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  animation: onda 2s infinite;
+}
+
+/* ==================================================
+   15. PROFISSIONAIS
+================================================== */
+
+.cardProfissional {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #0f172a;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  border: 1px solid #1e293b;
+}
+
+.fotoProf {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.infoProf {
+  flex: 1;
+}
+
+.nomeProf {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.foneProf {
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+/* ==================================================
+   16. FIDELIDADE E PREMIAÇÕES
+================================================== */
+
+.cardFidelidade {
+  background: #111827;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.nomeFid {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.statusFid {
+  color: #f59e0b;
+  margin-bottom: 8px;
+}
+
+.cortesFid {
+  margin-bottom: 12px;
+  color: #d1d5db;
+}
+
+.acoesFid {
+  display: flex;
+  gap: 10px;
+}
+
+.acoesFid button {
+  flex: 1;
+}
+
+.alertaFidelidade {
+  background: #22c55e;
+  color: #fff;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  text-align: center;
+  font-weight: bold;
+  animation: pulsar 1.5s infinite;
+}
+
+.cardPremiado {
+  border: 2px solid #f59e0b;
+  box-shadow: 0 0 15px rgba(245,158,11,.4);
+}
+
+.avisoProximoPremio {
+  color: #f59e0b;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.cardQuasePremiado {
+  border: 2px solid #f59e0b;
+  box-shadow: 0 0 12px rgba(245,158,11,.4);
+}
+
+/* ==================================================
+   17. PLANOS
+================================================== */
+
+.cardPlano {
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+
+.tituloPlano {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.subPlano {
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.precoPlano {
+  color: #2b8a3e;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.statusPlano {
+  font-weight: bold;
+}
+
+/* ==================================================
+   18. CLIENTES
+================================================== */
+
+.cardCliente {
+  background: transparent;
+  padding: 15px;
+  border-radius: 12px;
   border: solid 1px #fff;
-  margin-top:10px;
-  box-shadow:0 2px 8px rgba(0,0,0,.08);
-  color:#fff;
+  margin-top: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  color: #fff;
 }
 
-.nomeCliente{
-  font-weight:bold;
-  font-size:16px;
-  margin-bottom:8px;
+.nomeCliente {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 8px;
 }
 
-.infoCliente{
-  font-size:14px;
-  color:#fff;
-  margin-top:4px;
+.infoCliente {
+  font-size: 14px;
+  color: #fff;
+  margin-top: 4px;
 }
 
-.linhaCheck{
-
-display:flex;
-align-items:center;
-justify-content:center;
-gap:12px;
-margin:18px 0;
-
+.linhaCheck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0;
 }
 
-.linhaCheck input{
-
-width:22px;
-height:22px;
-
+.linhaCheck input {
+  width: 22px;
+  height: 22px;
 }
 
-.linhaCheck label{
-
-margin:0;
-font-size:18px;
-color:#fff;
-
+.linhaCheck label {
+  margin: 0;
+  font-size: 18px;
+  color: #fff;
 }
 
+/* ==================================================
+   19. LEMBRETES
+================================================== */
 
-.cardLembrete{
-
-background:#111827;
-border-left:5px solid #2563eb;
-border-radius:16px;
-padding:16px;
-margin-bottom:15px;
-box-shadow:0 6px 15px rgba(0,0,0,.25);
-
+.cardLembrete {
+  background: #111827;
+  border-left: 5px solid #2563eb;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,.25);
 }
 
-.topoCard{
-
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:12px;
-
+.topoCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
 }
 
-.status{
-
-background:#16a34a;
-padding:5px 12px;
-border-radius:999px;
-font-size:12px;
-font-weight:bold;
-
+.status {
+  background: #16a34a;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
 }
 
-.item{
-
-margin:8px 0;
-
-
+.popupLembrete {
+  position: fixed;
+  top: -250px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92%;
+  max-width: 420px;
+  background: #111827;
+  border-left: 5px solid #2563eb;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  z-index: 9999;
+  transition: .35s;
+  color: #fff;
 }
 
-.acoes{
-
-margin-top:15px;
-
+.popupLembrete.ativo {
+  top: 20px;
 }
 
-.acoes button{
-
-width:100%;
-border:none;
-border-radius:12px;
-padding:12px;
-background:#dc2626;
-color:#fff;
-font-weight:bold;
-
+.popupTopo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-weight: bold;
+  font-size: 18px;
 }
 
-
-.popupLembrete{
-
-position:fixed;
-
-top:-250px;
-
-left:50%;
-
-transform:translateX(-50%);
-
-width:92%;
-max-width:420px;
-
-background:#111827;
-
-border-left:5px solid #2563eb;
-
-border-radius:16px;
-
-padding:16px;
-
-box-shadow:0 10px 30px rgba(0,0,0,.45);
-
-z-index:9999;
-
-transition:.35s;
-
-color:#fff;
-
+.popupTopo button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
 }
 
-.popupLembrete.ativo{
-
-top:20px;
-
+#textoLembrete {
+  line-height: 1.7;
+  font-size: 15px;
+  white-space: pre-line;
 }
 
-.popupTopo{
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-margin-bottom:12px;
-
-font-weight:bold;
-
-font-size:18px;
-
+.acoes {
+  margin-top: 15px;
 }
 
-.popupTopo button{
-
-background:none;
-
-border:none;
-
-color:#fff;
-
-font-size:20px;
-
-cursor:pointer;
-
+.acoes button {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  background: #dc2626;
+  color: #fff;
+  font-weight: bold;
 }
 
-#textoLembrete{
+/* ==================================================
+   20. LISTAGEM DE SERVIÇOS
+================================================== */
 
-line-height:1.7;
-
-font-size:15px;
-
-white-space:pre-line;
-
+#listaServicos {
+  overflow-y: auto;
+  height: 400px;
 }
 
-.item{
-    padding:12px;
-    border-bottom:1px solid #ddd;
+.item-servico {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
 }
 
-.item-servico{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    cursor:pointer;
+.item-servico .nome {
+  flex: 1;
+  font-weight: 600;
 }
 
-.item-servico .nome{
-    flex:1;
-    font-weight:600;
+.item-servico .preco {
+  color: #16a34a;
+  font-weight: bold;
 }
 
-.item-servico .preco{
-    color:#16a34a;
-    font-weight:bold;
+.item input {
+  width: 20px;
+  height: 20px;
 }
 
-.item input{
-    width:20px;
-    height:20px;
+/* ==================================================
+   21. BOTÕES E ÍCONES GERAIS
+================================================== */
+
+.fabContainer {
+  position: fixed;
+  right: 20px;
+  bottom: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 9999;
 }
 
-.fabContainer{
-  position:fixed;
-  right:20px;
-  bottom:100px;
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-  z-index:9999;
-}
-
-
-
-/* Estilo do botão de alternar tema */
 .btn-tema {
   background: none;
   border: none;
@@ -1555,29 +1216,24 @@ white-space:pre-line;
   padding: 4px;
 }
 
-#btnAtualizar{
+#btnAtualizar {
   display: flex;
   padding: 3px 7px;
-  align-items:center ;
+  align-items: center;
   justify-content: center;
-  
 }
+
 .material-symbols-rounded {
   font-size: 32px;
-  color: white; /* Cor branca padrão (Modo Escuro) */
+  color: white;
   font-variation-settings:
     'FILL' 1,
     'wght' 500,
     'GRAD' 0,
     'opsz' 48;
-  transition: color 0.3s; /* Deixa a troca de cor suave */
+  transition: color 0.3s;
 }
 
-/* Fica azul quando o Modo Claro estiver ativo */
 body.light-theme .material-symbols-rounded {
-  color: #1d4ed8; /* Azul */
+  color: #1d4ed8;
 }
-
-
-
- 
