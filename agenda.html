@@ -8,9 +8,15 @@
   <link rel="stylesheet" href="style2.css" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet">
   <style>
-    .ar-profissional-topo{width:38px;height:38px;min-width:38px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#e5e7eb;color:#111827;border:2px solid rgba(255,255,255,.8);margin-left:auto}
+    .perfilTopo{position:relative;margin-left:auto;flex-shrink:0}
+    .ar-profissional-topo{width:42px;height:42px;min-width:42px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#e5e7eb;color:#111827;border:2px solid rgba(255,255,255,.8);cursor:pointer;padding:0}
     .ar-profissional-topo img{width:100%;height:100%;object-fit:cover;display:block}
     .ar-profissional-topo .material-symbols-rounded{font-size:25px}
+    .menuPerfilTopo{display:none;position:absolute;top:calc(100% + 9px);right:0;width:190px;padding:7px;background:#111827;border:1px solid #334155;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.4);z-index:1000000}
+    .menuPerfilTopo.ativo{display:block}
+    .menuPerfilTopo button{width:100%;display:flex;align-items:center;gap:9px;padding:11px 12px;border:0;border-radius:8px;background:transparent;color:#fff;text-align:left;font-size:15px;cursor:pointer}
+    .menuPerfilTopo button:active{background:#1e293b}
+    .menuPerfilTopo .btnSairPerfil{color:#fecaca}
     .data-agenda-toolbar{padding:8px 10px;border-radius:8px;max-width:165px;min-width:125px}
     .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
@@ -59,21 +65,8 @@
     @media(max-width:900px){#telaPlayer .conteudoTela{grid-template-columns:1fr;grid-template-areas:'search' 'results' 'player' 'queue' 'folders'}#telaPlayer #player{min-height:220px}#telaPlayer .tv-search{flex-wrap:wrap}#telaPlayer .tv-search button{min-height:48px}}
     @media(min-width:1500px){#telaPlayer #listaPlaylist{max-height:680px}#telaPlayer .itemPlaylist{font-size:18px;padding:17px}}
   </style>
-  <script>
-  window.onload = ()=>{
-
-  const script =
-  document.createElement("script");
-
-  script.src =
-  "https://www.youtube.com/iframe_api";
-
-  document.body.appendChild(
-    script
-  );
-
-};
-</script>
+  <!-- API oficial do YouTube: não sobrescreve window.onload -->
+  <script src="https://www.youtube.com/iframe_api" async></script>
   
 </head>
 <body>
@@ -798,7 +791,6 @@
     <button onclick="abrirTelaRifa()">🎟️ Rifa</button>
     <button id="btnMenuConfig" onclick="abrirConfig()">⚙️ Configurações</button>
     <button onclick="abrirPlayerTV()">🎵 Player TV</button>
-    <button onclick="sair()" style="margin-top:12px; background:#b91c1c; color:white;">🚪 Sair da conta</button>
   </div>
 
   <!-- ========================================== -->
@@ -819,7 +811,12 @@ menu
 visibility
 </span></button>
 
-      <div id="arProfissionalTopo" class="ar-profissional-topo" title="Perfil"><span class="material-symbols-rounded">person</span></div>
+      <div class="perfilTopo">
+        <button id="arProfissionalTopo" class="ar-profissional-topo" type="button" title="Configurações do perfil" onclick="toggleMenuPerfil(event)"><span class="material-symbols-rounded">person</span></button>
+        <div id="menuPerfilTopo" class="menuPerfilTopo">
+          <button type="button" class="btnSairPerfil" onclick="sair(); fecharMenuPerfil();"><span class="material-symbols-rounded">logout</span> Sair da conta</button>
+        </div>
+      </div>
     </div>
   <header>
    
