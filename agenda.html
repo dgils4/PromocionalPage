@@ -8,15 +8,11 @@
   <link rel="stylesheet" href="style2.css" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet">
   <style>
-    .perfilTopo{position:relative;margin-left:auto;flex-shrink:0}
-    .ar-profissional-topo{width:42px;height:42px;min-width:42px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#e5e7eb;color:#111827;border:2px solid rgba(255,255,255,.8);cursor:pointer;padding:0}
+    .ar-profissional-topo{width:38px;height:38px;min-width:38px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#e5e7eb;color:#111827;border:2px solid rgba(255,255,255,.8);margin-left:auto}
     .ar-profissional-topo img{width:100%;height:100%;object-fit:cover;display:block}
     .ar-profissional-topo .material-symbols-rounded{font-size:25px}
-    .menuPerfilTopo{display:none;position:absolute;top:calc(100% + 9px);right:0;width:190px;padding:7px;background:#111827;border:1px solid #334155;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.4);z-index:1000000}
-    .menuPerfilTopo.ativo{display:block}
-    .menuPerfilTopo button{width:100%;display:flex;align-items:center;gap:9px;padding:11px 12px;border:0;border-radius:8px;background:transparent;color:#fff;text-align:left;font-size:15px;cursor:pointer}
-    .menuPerfilTopo button:active{background:#1e293b}
-    .menuPerfilTopo .btnSairPerfil{color:#fecaca}
+    .menu-perfil-topo{position:absolute;top:58px;right:10px;z-index:10050;min-width:170px;padding:6px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+    .menu-perfil-topo button{width:100%;padding:11px 12px;border:0;border-radius:7px;background:#b91c1c;color:#fff;text-align:left;font-weight:600;cursor:pointer}
     .data-agenda-toolbar{padding:8px 10px;border-radius:8px;max-width:165px;min-width:125px}
     .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
@@ -65,9 +61,38 @@
     @media(max-width:900px){#telaPlayer .conteudoTela{grid-template-columns:1fr;grid-template-areas:'search' 'results' 'player' 'queue' 'folders'}#telaPlayer #player{min-height:220px}#telaPlayer .tv-search{flex-wrap:wrap}#telaPlayer .tv-search button{min-height:48px}}
     @media(min-width:1500px){#telaPlayer #listaPlaylist{max-height:680px}#telaPlayer .itemPlaylist{font-size:18px;padding:17px}}
   </style>
-  <!-- API oficial do YouTube: não sobrescreve window.onload -->
-  <script src="https://www.youtube.com/iframe_api" async></script>
+  <script>
+  window.onload = ()=>{
+
+  const script =
+  document.createElement("script");
+
+  script.src =
+  "https://www.youtube.com/iframe_api";
+
+  document.body.appendChild(
+    script
+  );
+
+};
+</script>
   
+<style>
+.atalhosFinanceiro{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:12px;
+}
+.atalhosFinanceiro button{
+  display:flex; flex-direction:column; align-items:flex-start;
+  gap:7px; text-align:left; padding:16px; min-height:88px;
+  border:1px solid var(--border-color,#ddd); border-radius:14px;
+  background:var(--card-bg,#fff); color:var(--text-color,inherit);
+  cursor:pointer;
+}
+.atalhosFinanceiro button strong{font-size:15px}
+.atalhosFinanceiro button small{font-size:12px;opacity:.75}
+</style>
 </head>
 <body>
 
@@ -240,10 +265,32 @@
 </div>
 
 
-  <!-- 🔔 TELA finansas -->
+  <!-- 💰 CENTRAL FINANCEIRA -->
   <div id="telaFinanceiros" class="telaSistema">
     <div class="topTela">
       <button onclick="fecharTela('telaFinanceiros')">← Voltar</button>
+      <h2>💰 Central Financeira</h2>
+    </div>
+    <div class="conteudoTela">
+      <p style="margin:0 0 14px;color:var(--text-secondary,#888)">
+        Consulte e administre os resultados financeiros da barbearia.
+      </p>
+      <div class="atalhosFinanceiro">
+        <button onclick="abrirCalendario()"><strong>📆 Busca por período</strong><small>Faturamento por datas e profissional</small></button>
+        <button onclick="abrirPlanos()"><strong>👥 Clientes de plano</strong><small>Consultar entradas e clientes assinantes</small></button>
+        <button onclick="abrirCalculo()"><strong>🧮 Cálculo de plano</strong><small>Fechamento e cálculo dos potes</small></button>
+        <button onclick="abrirRelatorioEntradasPlanos()"><strong>💳 Entradas de planos</strong><small>Recebimentos de assinaturas</small></button>
+        <button onclick="abrirDespesas()"><strong>📊 Despesas</strong><small>Consultar e administrar despesas</small></button>
+        <button onclick="abrirTelaVencimentos()"><strong>🔔 Vencimentos <span id="badgeNotif" style="background:#dc2626;padding:2px 7px;border-radius:999px;font-size:11px">0</span></strong><small>Planos e valores a vencer</small></button>
+        <button onclick="abrirClientes()"><strong>👤 Clientes</strong><small>Histórico financeiro por cliente</small></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔔 RELATÓRIO DE ENTRADAS DE PLANOS -->
+  <div id="telaRelatorioEntradasPlanos" class="telaSistema">
+    <div class="topTela">
+      <button onclick="fecharTela('telaRelatorioEntradasPlanos')">← Voltar</button>
       <h2>🔔 Financeiro</h2>
     </div>
     <div class="conteudoTela">
@@ -391,19 +438,6 @@
   </div>
 
 </div>
-
-  <!-- 💰 TELA FINANCEIRO -->
-  <div id="telaFinanceiro" class="telaSistema">
-    <div class="topTela">
-      <button onclick="fecharTela('telaFinanceiro')">← Voltar</button>
-      <h2>💰 Financeiro</h2>
-    </div>
-    <div class="conteudoTela">
-      <div id="financeiroConteudo">
-        <div id="listaFinanceiro"></div>
-      </div>
-    </div>
-  </div>
 
   <!-- 💈 TELA SERVIÇOS -->
   <div id="telaServicos" class="telaSistema">
@@ -772,17 +806,6 @@
 
   
 
-    <button onclick="abrirCalendario()">📆 Buscar Período</button>
-    <button onclick="abrirPlanos()">💳 Clientes Plano</button>
-
-    <button onclick="abrirCalculo()">💳 Calculo Plano</button>
-    
-    <button onclick="abrirDespesas()">📊 Despesas</button>
-    <button onclick="abrirTelaVencimentos()">
-      🔔 Vencimentos
-      <span id="badgeNotif" style="background:#dc2626; padding:3px 8px; border-radius:999px; margin-left:8px; font-size:12px;">0</span>
-    </button>
-    <button onclick="abrirClientes()">👥 Clientes</button>
     <button onclick="abrirFinanceiros()">💰 Financeiro</button>
     <button id="btnMenuProfissionais" onclick="abrirProfissionais()">👤 Profissionais</button>
     <button onclick="abrirServicos()">💈 Serviços</button>
@@ -811,11 +834,9 @@ menu
 visibility
 </span></button>
 
-      <div class="perfilTopo">
-        <button id="arProfissionalTopo" class="ar-profissional-topo" type="button" title="Configurações do perfil" onclick="toggleMenuPerfil(event)"><span class="material-symbols-rounded">person</span></button>
-        <div id="menuPerfilTopo" class="menuPerfilTopo">
-          <button type="button" class="btnSairPerfil" onclick="sair(); fecharMenuPerfil();"><span class="material-symbols-rounded">logout</span> Sair da conta</button>
-        </div>
+      <div id="avatarProfissionalTopo" class="ar-profissional-topo" title="Perfil" onclick="toggleMenuPerfil()" style="cursor:pointer"><span class="material-symbols-rounded">person</span></div>
+      <div id="menuPerfilTopo" class="menu-perfil-topo" style="display:none">
+        <button type="button" onclick="sair()">🚪 Sair da conta</button>
       </div>
     </div>
   <header>
