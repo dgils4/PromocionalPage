@@ -38,6 +38,31 @@
       width: 35px;
       height: 35px;
     }
+
+/* Anúncio flutuante compacto do curso */
+#cursoFloat {
+    position: fixed; right: 16px; bottom: 94px;
+    width: min(290px, calc(100vw - 32px)); z-index: 998;
+    display: none; color: #fff;
+    background: linear-gradient(135deg, #071b2b, #063d63);
+    border: 1px solid rgba(0,190,255,.75); border-left: 4px solid #00baff;
+    border-radius: 14px; padding: 13px 38px 13px 14px;
+    box-shadow: 0 8px 26px rgba(0,0,0,.35), 0 0 16px rgba(0,170,255,.18);
+    animation: cursoFloatIn .45s ease both; font-family: Arial,sans-serif;
+}
+#cursoFloat .curso-float-fechar {
+    position:absolute; top:5px; right:8px; border:0; background:transparent;
+    color:#dbeafe; font-size:22px; line-height:1; cursor:pointer; padding:2px 5px;
+}
+#cursoFloat .curso-float-titulo {font-size:15px;font-weight:800;margin:0 0 5px;color:#fff;}
+#cursoFloat .curso-float-texto {font-size:12px;line-height:1.4;color:#dbeafe;margin:0 0 10px;}
+#cursoFloat .curso-float-link {
+    display:inline-block;background:#00a9e8;color:#001522;text-decoration:none;
+    font-size:12px;font-weight:800;padding:8px 12px;border-radius:8px;
+}
+@keyframes cursoFloatIn {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){#cursoFloat{right:12px;bottom:88px;}}
+
 /* ------------popup de avisos | visual de fim de ano-------------*/
 #popupOverlay {
     position: fixed;
@@ -1163,7 +1188,8 @@ border: 2px solid #00aaff;
     <a href="grupo.html">Entre para o grupo</a>
     <a href="consulta.html">Consulta do cliente</a>
     
-    <a style="display:none" href="apresentarifa.html">Partipe da Rifa</a>
+        <a href="matricula-curso.html">🎓 Curso de Barbeiro</a>
+<a style="display:none" href="apresentarifa.html">Partipe da Rifa</a>
     <a href="#contatos">Contato</a>
 </div>
 
@@ -1388,7 +1414,15 @@ border: 2px solid #00aaff;
 
 
 
-  <audio id="bgMusic" src="Audio/Orappa.mp3"></audio>
+  <!-- Anúncio flutuante do Curso de Barbeiro -->
+<aside id="cursoFloat" aria-label="Anúncio do Curso de Barbeiro">
+  <button class="curso-float-fechar" type="button" aria-label="Fechar anúncio" onclick="fecharAnuncioCurso()">×</button>
+  <p class="curso-float-titulo">🎓 Aprenda uma nova profissão!</p>
+  <p class="curso-float-texto">Curso de Barbeiro Iniciante • 30 horas • Aulas teóricas e práticas com certificado.</p>
+  <a class="curso-float-link" href="matricula-curso.html">Tenho interesse →</a>
+</aside>
+
+<audio id="bgMusic" src="Audio/Orappa.mp3"></audio>
         
             
             
@@ -1698,6 +1732,20 @@ const botao = document.getElementById('btnShare');
     window.location.href = link;
 }
 
+function fecharAnuncioCurso() {
+  const anuncio = document.getElementById("cursoFloat");
+  if (anuncio) anuncio.style.display = "none";
+  try { sessionStorage.setItem("cursoFloatFechado", "1"); } catch(e) {}
+}
+
+function exibirAnuncioCurso() {
+  const anuncio = document.getElementById("cursoFloat");
+  if (!anuncio) return;
+  let fechado = false;
+  try { fechado = sessionStorage.getItem("cursoFloatFechado") === "1"; } catch(e) {}
+  if (!fechado) anuncio.style.display = "block";
+}
+
 function toggleMenu() {
     document.getElementById("sidebar").classList.toggle("active");
     document.getElementById("overlay").classList.toggle("active");
@@ -1783,6 +1831,7 @@ async function carregarPopup(){
 
 
 carregarConfiguracoesSite();
+setTimeout(exibirAnuncioCurso, 3500);
 
 
 
