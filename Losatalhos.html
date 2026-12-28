@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101820">
+<title>Los Visionários | Atalhos</title>
+<style>
+:root{--bg:#101820;--card:#19232d;--line:#2b4052;--text:#f5f8fb;--muted:#a7b5c2;--accent:#35a9e8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#142f43 0,#101820 42%);color:var(--text);font-family:Arial,Helvetica,sans-serif;padding:28px 16px 40px}
+.wrap{width:min(100%,560px);margin:auto}
+.brand{text-align:center;margin:12px 0 30px}
+.mark{width:62px;height:62px;border:1px solid #247eae;border-radius:18px;display:grid;place-items:center;margin:0 auto 15px;color:var(--accent);font-size:28px}
+.brand h1{font-size:25px;letter-spacing:2px;margin:0}
+.brand p{color:var(--muted);font-size:13px;margin:9px 0 0;letter-spacing:1.5px;text-transform:uppercase}
+.section-title{font-size:12px;color:var(--muted);letter-spacing:1.6px;text-transform:uppercase;margin:0 0 13px 3px}
+.projects{display:grid;gap:12px}
+.project{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;background:linear-gradient(145deg,#202d39,#17212b);border:1px solid var(--line);border-radius:17px;padding:17px;transition:.2s}
+.project:active{transform:scale(.985);border-color:var(--accent)}
+.icon{width:45px;height:45px;flex:0 0 45px;border-radius:13px;background:#1c3a50;color:var(--accent);display:grid;place-items:center;font-size:20px}
+.info{min-width:0;flex:1}
+.info strong{display:block;font-size:16px;margin-bottom:5px}
+.info span{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.arrow{color:var(--accent);font-size:22px}
+.footer{text-align:center;color:#7f929f;font-size:11px;margin-top:28px;line-height:1.6}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="brand">
+    <div class="mark">✂</div>
+    <h1>LOS VISIONÁRIOS</h1>
+    <p>Central de projetos</p>
+  </header>
+  <section>
+    <h2 class="section-title">Acesso rápido</h2>
+    <nav class="projects" aria-label="Lista de projetos">
+      <a class="project" href="https://www.barbearialosvisionarios.com.br/agenda.html">
+        <div class="icon">▦</div><div class="info"><strong>Agenda</strong><span>Gerenciamento de horários e atendimentos</span></div><div class="arrow">›</div>
+      </a>
+      <a class="project" href="https://www.barbearialosvisionarios.com.br/">
+        <div class="icon">⌂</div><div class="info"><strong>Site oficial</strong><span>Página principal da Barbearia Los Visionários</span></div><div class="arrow">›</div>
+      </a>
+      <a class="project" href="https://www.barbearialosvisionarios.com.br/login.html">
+        <div class="icon">⇥</div><div class="info"><strong>Login</strong><span>Acesso à área administrativa e profissional</span></div><div class="arrow">›</div>
+      </a>
+      <a class="project" href="https://www.barbearialosvisionarios.com.br/matricula-curso.html">
+        <div class="icon">🎓</div><div class="info"><strong>Matrícula do curso</strong><span>Formulário de interesse no Curso de Barbeiro Iniciante</span></div><div class="arrow">›</div>
+      </a>
+    </nav>
+  </section>
+  <footer class="footer">LOS VISIONÁRIOS<br>Central de acesso aos projetos</footer>
+</main>
+</body>
+</html>
