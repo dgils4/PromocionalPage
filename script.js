@@ -65,6 +65,32 @@ async function protegerPagina(){
     botaoProfissionaisMenu.style.display = ehAdministrador ? "" : "none";
   }
 
+  const botaoCursoMenu = document.getElementById("btnMenuCurso");
+  if(botaoCursoMenu){
+    botaoCursoMenu.style.display = ehAdministrador ? "" : "none";
+  }
+
+  const telaCurso = document.getElementById("telaCurso");
+  if(telaCurso && !ehAdministrador){
+    telaCurso.style.display = "none";
+  }
+
+  // Serviços e Rifa ficam ocultos somente para o perfil Barbeiro.
+  // Para o Administrador, telas e atalhos permanecem disponíveis normalmente.
+  if(usuario.cargo === "Barbeiro"){
+    ["telaServicos", "telaRifa"].forEach(id => {
+      const tela = document.getElementById(id);
+      if(tela) tela.style.display = "none";
+    });
+
+    document.querySelectorAll("[onclick]").forEach(elemento => {
+      const acao = elemento.getAttribute("onclick") || "";
+      if(/abrirServicos\s*\(/.test(acao) || /abrirTelaRifa\s*\(/.test(acao)){
+        elemento.style.display = "none";
+      }
+    });
+  }
+
   await carregarAvatarProfissional(usuario.profissional_id);
 
 }
@@ -3629,6 +3655,7 @@ ${
         }
          </div>
 
+${!ehBarbeiroLogado() ? `
 <button
   onclick="desativarPlanoVencimento('${c.id}', '${c.nome.replace(/'/g, "\\'")}')"
   style="
@@ -3644,6 +3671,7 @@ ${
 >
   🔴 Desativar plano
 </button>
+` : ""}
 
 
          
@@ -3915,6 +3943,121 @@ function abrirServicos(){
   abrirTela(
     "telaServicos"
   );}
+
+// =========================
+// CURSO — INTERESSADOS
+// Acesso exclusivo do Administrador
+// =========================
+
+let interessadosCursoCache = [];
+
+function abrirCurso(){
+  if(localStorage.getItem("cargo") !== "Administrador"){
+    mostrarToast("Apenas administradores podem consultar os interessados do curso.");
+    return;
+  }
+
+  abrirTela("telaCurso");
+  carregarInteressadosCurso();
+}
+
+function escaparHtmlCurso(valor){
+  return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[caractere]));
+}
+
+function filtrarInteressadosCurso(){
+  const campo = document.getElementById("buscarInteressadoCurso");
+  const termo = (campo?.value || "").trim().toLocaleLowerCase("pt-BR");
+
+  const filtrados = interessadosCursoCache.filter(item => {
+    const texto = [
+      item.nome,
+      item.whatsapp,
+      item.cidade,
+      item.experiencia,
+      item.periodo
+    ].join(" ").toLocaleLowerCase("pt-BR");
+
+    return texto.includes(termo);
+  });
+
+  renderizarInteressadosCurso(filtrados);
+}
+
+function renderizarInteressadosCurso(lista){
+  const tbody = document.getElementById("listaInteressadosCurso");
+  const resumo = document.getElementById("resumoInteressadosCurso");
+  if(!tbody || !resumo) return;
+
+  resumo.textContent = `${lista.length} interessado(s) encontrado(s)`;
+
+  if(!lista.length){
+    tbody.innerHTML = '<tr><td colspan="7" class="curso-vazio">Nenhum interessado encontrado.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = lista.map(item => {
+    const data = item.created_at
+      ? new Date(item.created_at).toLocaleString("pt-BR", {
+          dateStyle:"short",
+          timeStyle:"short"
+        })
+      : "—";
+
+    const telefone = String(item.whatsapp || "").replace(/\D/g, "");
+    const whatsapp = telefone
+      ? `<a href="https://wa.me/55${telefone}" target="_blank" rel="noopener noreferrer">${escaparHtmlCurso(item.whatsapp)}</a>`
+      : "—";
+
+    return `
+      <tr>
+        <td>${escaparHtmlCurso(data)}</td>
+        <td>${escaparHtmlCurso(item.nome)}</td>
+        <td>${whatsapp}</td>
+        <td>${escaparHtmlCurso(item.cidade || "—")}</td>
+        <td>${escaparHtmlCurso(item.experiencia || "—")}</td>
+        <td>${escaparHtmlCurso(item.periodo || "—")}</td>
+        <td>${item.consentimento === true ? "Sim" : "Não"}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+async function carregarInteressadosCurso(){
+  if(localStorage.getItem("cargo") !== "Administrador"){
+    mostrarToast("Apenas administradores podem consultar esta lista.");
+    return;
+  }
+
+  const tbody = document.getElementById("listaInteressadosCurso");
+  const resumo = document.getElementById("resumoInteressadosCurso");
+  if(!tbody || !resumo) return;
+
+  tbody.innerHTML = '<tr><td colspan="7" class="curso-vazio">Carregando...</td></tr>';
+  resumo.textContent = "Consultando cadastros...";
+
+  const { data, error } = await db
+    .from("interessados_curso")
+    .select("id,nome,whatsapp,cidade,experiencia,periodo,consentimento,created_at")
+    .order("created_at", { ascending:false });
+
+  if(error){
+    console.error("Erro ao consultar interessados do curso:", error);
+    tbody.innerHTML = '<tr><td colspan="7" class="curso-vazio">Não foi possível carregar. Confira as políticas RLS do Supabase.</td></tr>';
+    resumo.textContent = "Erro ao consultar interessados.";
+    mostrarToast("Erro ao carregar interessados do curso.");
+    return;
+  }
+
+  interessadosCursoCache = data || [];
+  filtrarInteressadosCurso();
+}
 
 function abrirProfissionais(){
 
@@ -7405,6 +7548,45 @@ async function carregarBarbeirosLembrete(){
   const select =
   document.getElementById("lembreteBarbeiro");
 
+  if(!select) return;
+
+  if(ehBarbeiroLogado()){
+    const profissionalId = obterProfissionalIdLogado();
+
+    select.disabled = true;
+    select.innerHTML = '<option value="">Carregando...</option>';
+
+    if(!profissionalId){
+      select.innerHTML = '<option value="">Profissional não associado</option>';
+      mostrarToast("Este usuário não possui um profissional associado.");
+      return;
+    }
+
+    const { data: profissional, error } = await db
+      .from("profissionais")
+      .select("id,nome")
+      .eq("empresa_id", empresaId)
+      .eq("id", profissionalId)
+      .single();
+
+    if(error || !profissional){
+      console.log(error);
+      select.innerHTML = '<option value="">Profissional não encontrado</option>';
+      mostrarToast("Não foi possível localizar seu profissional.");
+      return;
+    }
+
+    select.innerHTML = `
+      <option value="${profissional.nome}">
+        ${profissional.nome}
+      </option>
+    `;
+    select.value = profissional.nome;
+    return;
+  }
+
+  select.disabled = false;
+
   const { data, error } = await db
   .from("profissionais")
   .select("*")
@@ -7613,4 +7795,5 @@ iniciarFiltro()
 
 document.getElementById("sidebar").addEventListener("mousemove", iniciarAutoFecharMenu);
 document.getElementById("sidebar").addEventListener("click", iniciarAutoFecharMenu);
+
 
